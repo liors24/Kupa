@@ -4,10 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>קופה – התקציב שלי</title>
-<meta name="claude:search" content="אפליקציית ניהול תקציב אישי בעברית שמראה כמה נשאר מהתקציב החודשי, כמה מותר להוציא ביום, ומתריעה על הוצאות לא הכרחיות. אפשר להוסיף הוצאות, לייבא קובץ תנועות עו״ש מהבנק ולבדוק לפני קנייה אם היא בתקציב. כל משתמש נכנס עם פרופיל וקוד משלו והנתונים נשמרים מוצפנים רק במכשיר. מעין ארנק דיגיטלי או מעקב הוצאות בצבעי כחול כהה.">
-<meta name="theme-color" content="#101614">
+<meta name="theme-color" content="#E8ECE9">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="קופה">
@@ -16,65 +15,175 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f4f1,#0b0e0d);--card:light-dark(#ffffff,#131817);--soft:light-dark(#f4f4f1,#0f1312);--line:light-dark(#e3e3dd,#232a27);--ink:light-dark(#111614,#edf1ef);--mute:light-dark(#69706c,#8e9893);--pri:light-dark(#101614,#edf1ef);--onpri:light-dark(#fff,#0b0e0d);--acc:light-dark(#0f7a5c,#3fbf95);--ok:light-dark(#0f7a5c,#3fbf95);--warn:light-dark(#b7791f,#e0a43a);--bad:light-dark(#c2413a,#e5675e);--track:light-dark(#ececE6,#1d2421);--sh:0 1px 2px #0000000a,0 10px 30px -18px #0000002e}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+/* Calm sage, soft (neumorphic) surfaces: raised cards, inset gauges. Motion only where something changes. */
+:root{color-scheme:light;--bg:#E8ECE9;--hi:#ffffff;--lo:#c3cbc5;--ink:#1d2622;--mute:#5f6b65;--acc:#2f8a6c;--acc2:#7fbfa6;--warn:#b98228;--bad:#bf5249;--track:#d5dcd7;--pri:#1d2622;--onpri:#ffffff;--line:#d3dad5;
+  --up:6px 6px 14px var(--lo),-6px -6px 14px var(--hi);--upS:3px 3px 8px var(--lo),-3px -3px 8px var(--hi);--in:inset 4px 4px 9px var(--lo),inset -4px -4px 9px var(--hi);--ease:cubic-bezier(.22,.8,.2,1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#181c1b;--hi:#222826;--lo:#0d100f;--ink:#e5ebe8;--mute:#93a099;--acc:#4dbf96;--acc2:#2f7a62;--warn:#e0a64a;--bad:#e46c63;--track:#252c2a;--pri:#e5ebe8;--onpri:#181c1b;--line:#272e2c}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);font-variant-numeric:tabular-nums}
 h1,h2,h3{line-height:1.15;margin:0 0 .5em;font-weight:700;letter-spacing:-.01em}
-h2{font-size:17px!important;font-weight:600}
-body{font-variant-numeric:tabular-nums}
-h1{font-size:clamp(32px,8vw,48px)}h2{font-size:22px}
-main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:clamp(30px,8vw,44px)}h2{font-size:17px}h3{font-size:20px}
+main{max-width:720px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) 16px max(16px,env(safe-area-inset-left))}
 button,input,select,textarea{font:inherit;color:inherit}
-input,select,textarea{width:100%;min-height:44px;font-size:16px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+input,select,textarea{width:100%;min-height:46px;font-size:16px;background:var(--bg);border:0;border-radius:14px;padding:10px 14px;box-shadow:var(--in);outline:none}
+input:focus,select:focus,textarea:focus{box-shadow:var(--in),0 0 0 2px var(--acc2)}
 textarea{min-height:110px}
-button{min-height:44px;border:0;border-radius:12px;padding:10px 16px;background:var(--pri);color:var(--onpri);font-weight:700;cursor:pointer}
-button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+button{min-height:46px;border:0;border-radius:14px;padding:10px 18px;background:var(--pri);color:var(--onpri);font-weight:600;cursor:pointer;transition:transform .12s var(--ease),box-shadow .2s}
+button:active{transform:scale(.97)}
+button.ghost{background:var(--bg);color:var(--ink);box-shadow:var(--upS)}
+button.ghost:active{box-shadow:var(--in)}
 button.danger{background:var(--bad);color:#fff}
+button.acc{background:var(--acc);color:#fff}
 :focus-visible{outline:3px solid var(--warn);outline-offset:2px}
-label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 1px 2px #16302b0d}
-.logo{width:44px;height:44px;flex:none;border-radius:11px}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
+.card{background:var(--bg);border-radius:22px;padding:18px;margin:16px 0;box-shadow:var(--up)}
+.logo{width:42px;height:42px;flex:none;border-radius:11px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .mute{color:var(--mute);font-size:14px}
 .hide{display:none!important}
+.ok{color:var(--acc)}.wr{color:var(--warn)}.bd{color:var(--bad)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* lock */
+#lock{min-height:100vh;display:grid;align-content:center}
+.lockhero{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.lockhero .logo{width:64px;height:64px;border-radius:16px;box-shadow:var(--up)}
+.plist{display:grid;gap:10px}
+.plist button{background:var(--bg);color:var(--ink);box-shadow:var(--upS);text-align:start;display:flex;justify-content:space-between;font-weight:500}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.shield{border-inline-start:2px solid var(--line);padding-inline-start:12px}
+#guardBanner{background:var(--bg);box-shadow:var(--in);border-radius:14px;padding:10px 14px;margin:10px 0;font-weight:600}
+
+/* app shell */
+#app header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+nav{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:8px 8px max(8px,env(safe-area-inset-bottom));border-top:1px solid var(--line);z-index:5}
+nav button{display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:500;color:var(--mute);background:none;padding:6px 0;min-height:52px}
+nav button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current=true]{color:var(--ink);font-weight:700}
+nav button[aria-current=true] svg{stroke:var(--acc)}
+nav button.plus{position:relative}
+nav button.plus span{width:50px;height:50px;margin-top:-22px;border-radius:50%;display:grid;place-items:center;background:var(--acc);box-shadow:var(--up)}
+nav button.plus svg{stroke:#fff;width:26px;height:26px}
+.tabin{animation:tabin .42s var(--ease)}
+@keyframes tabin{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+
+/* gauges */
+.hero{display:grid;justify-items:center;text-align:center;padding:10px 0 0}
+.dial{position:relative;width:min(78vw,300px);aspect-ratio:1;border-radius:50%;background:var(--bg);box-shadow:var(--up);padding:14px}
+.dial .face{position:relative;width:100%;height:100%;border-radius:50%;box-shadow:var(--in)}
+.dial svg{position:absolute;inset:0;width:100%;height:100%}
+.g-arc{transition:stroke-dasharray 1.3s var(--ease),stroke .5s}
+.dial .read{position:absolute;inset:22%;display:grid;place-content:center;text-align:center}
+.dial .read b{font-size:clamp(28px,9vw,40px);font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.dial .read span{font-size:13px;color:var(--mute)}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;margin-top:18px}
+.chip{background:var(--bg);box-shadow:var(--upS);border-radius:16px;padding:10px 8px;text-align:center}
+.chip b{display:block;font-size:17px;font-weight:700;line-height:1.2}
+.chip span{font-size:11.5px;color:var(--mute)}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px;width:100%}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mg{background:var(--bg);box-shadow:var(--up);border-radius:22px;padding:14px;text-align:center}
+.mg svg{width:100%;max-width:150px;display:block;margin:0 auto}
+.mg b{display:block;font-size:18px;margin-top:-6px}
+.mg span{font-size:12.5px;color:var(--mute)}
+
+/* lists */
+.pill{height:8px;border-radius:4px;background:var(--bg);box-shadow:var(--in);overflow:hidden}
+.pill i{display:block;height:100%;border-radius:4px;background:var(--acc);width:0;transition:width 1s var(--ease)}
+.bar{display:grid;grid-template-columns:7em minmax(0,1fr) 9.5em;gap:10px;align-items:center;font-size:14px;margin:10px 0}
+.bar em{font-style:normal;text-align:end;font-size:13px}
+.al{display:flex;gap:10px;padding:6px 12px;margin:10px 0;border-inline-start:3px solid var(--acc)}
+.al.y{border-color:var(--warn)}.al.r{border-color:var(--bad)}
+.todo{list-style:none;margin:0;padding:0;counter-reset:t}
+.todo li{counter-increment:t;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.todo li:last-child{border-bottom:0}
+.todo li::before{content:counter(t);width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;display:grid;place-items:center;margin-top:1px}
+.todo b{display:block;font-weight:600}.todo span{font-size:14px;color:var(--mute)}
+.todo em{font-style:normal;font-weight:600;color:var(--acc);white-space:nowrap;font-size:14px}
+.tl{display:grid;gap:10px}
+.ev{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px;border-radius:16px;box-shadow:var(--upS)}
+.ev .d{width:52px;height:52px;border-radius:14px;box-shadow:var(--in);display:grid;place-content:center;text-align:center;line-height:1}
+.ev .d b{font-size:19px}.ev .d small{font-size:11px;color:var(--mute)}
+.ev .n{font-weight:600}.ev .s{font-size:13px;color:var(--mute)}
+.ev .a{font-weight:700;text-align:end}
+.ev.nn{box-shadow:var(--upS),inset 0 0 0 2px color-mix(in srgb,var(--warn) 55%,transparent)}
+.ev.inc .a{color:var(--acc)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.tag.e{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+.tx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tx .amt{font-weight:700;text-align:end}.tx .amt.p{color:var(--acc)}
+.tx .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;grid-column:1/-1}
+.tx select{width:auto;min-height:36px;padding:4px 10px;font-size:14px}
+.tx button{min-height:36px;padding:4px 12px;font-size:13px}
+.bill{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.bill .b2{display:flex;gap:8px;flex-wrap:wrap;grid-column:1/-1;align-items:center}
+.bill .b2 button{min-height:34px;padding:2px 12px;font-size:13px}
+.bill.off{opacity:.5}
+.sw{appearance:none;-webkit-appearance:none;width:46px;min-height:26px;height:26px;padding:0;border-radius:13px;position:relative;flex:none;cursor:pointer;background:var(--bg);box-shadow:var(--in)}
+.sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:var(--mute);transition:inset-inline-start .25s var(--ease),background .25s}
+.sw:checked::after{inset-inline-start:23px;background:var(--acc)}
+.verdict{border-radius:20px;padding:18px;margin-top:16px;box-shadow:var(--up)}
+.verdict.g h3{color:var(--acc)}.verdict.y h3{color:var(--warn)}.verdict.r h3{color:var(--bad)}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{position:relative;padding:0 38px 22px 0}
+.steps li::before{content:"";position:absolute;right:11px;top:26px;bottom:0;width:2px;background:var(--line)}
+.steps li:last-child::before{display:none}
+.steps li i{position:absolute;right:0;top:2px;width:24px;height:24px;border-radius:50%;box-shadow:var(--in);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700}
+.steps li.done i{background:var(--acc);color:#fff;box-shadow:none}
+.steps li.now i{background:var(--warn);color:#fff;box-shadow:none;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.18)}}
+.steps b{display:block}.steps span{font-size:14px;color:var(--mute)}
+.chart{width:100%;height:auto;display:block}
+.guide li{margin:6px 0}
+.copyrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0}
+.copyrow code{font-size:12px;direction:ltr;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:10px;border-radius:12px;box-shadow:var(--in)}
+.copyrow button{min-height:38px;padding:4px 12px;font-size:13px}
+
+/* wizard */
+#wiz{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto}
+#wiz main{min-height:100%;display:grid;grid-template-rows:auto 1fr auto;gap:10px;padding-top:max(16px,env(safe-area-inset-top))}
+.wprog{display:flex;gap:6px;margin:6px 0 4px}
+.wprog i{flex:1;height:6px;border-radius:3px;box-shadow:var(--in)}
+.wprog i.on{background:var(--acc);box-shadow:none;transition:background .4s}
+.wbody{overflow:hidden}
+.wstep{animation:win .45s var(--ease)}
+.wstep.back{animation:wback .45s var(--ease)}
+@keyframes win{from{opacity:0;transform:translate3d(-40px,0,0)}to{opacity:1;transform:none}}
+@keyframes wback{from{opacity:0;transform:translate3d(40px,0,0)}to{opacity:1;transform:none}}
+.wstep h1{font-size:clamp(26px,7vw,34px)}
+.choices{display:grid;gap:10px;margin-top:10px}
+.choice{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;box-shadow:var(--upS);cursor:pointer;font-weight:500;transition:box-shadow .2s}
+.choice input{width:20px;min-height:20px;height:20px;box-shadow:none;accent-color:var(--acc);flex:none}
+.choice:has(input:checked){box-shadow:var(--in);color:var(--acc);font-weight:700}
+.frow{display:grid;grid-template-columns:auto minmax(0,1fr) 6.5em 4.6em;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.frow input[type=number]{min-height:40px;padding:6px 8px}
+.frow .nm{font-size:15px}
+.vrow{display:grid;grid-template-columns:minmax(0,1fr) 7.5em;gap:10px;align-items:center;margin:8px 0}
+.sumbox{margin-top:14px;padding:14px;border-radius:16px;box-shadow:var(--in);font-weight:600}
+.wnav{display:grid;grid-template-columns:auto 1fr;gap:12px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#modal{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:16px;z-index:30}
+#modal .card{max-width:420px;width:100%}
+#toast{position:fixed;inset-inline:16px;bottom:96px;margin:auto;max-width:420px;background:var(--ink);color:var(--bg);font-weight:700;padding:12px 16px;border-radius:14px;z-index:40;text-align:center;animation:tabin .3s var(--ease)}
+.sample{font-size:12px;color:var(--mute)}
 </style>
 </head>
 <body>
 
-<style>
-#lock{min-height:100vh;display:grid;align-content:center}
-.lockhero{display:flex;align-items:center;gap:14px;margin-bottom:8px}
-.lockhero .logo{width:76px;height:76px;border-radius:19px;box-shadow:0 8px 24px #0f766e40}
-.plist{display:grid;gap:8px}
-.plist button{background:var(--soft);color:var(--ink);text-align:start;display:flex;justify-content:space-between}
-summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
-.shield{border-inline-start:4px solid var(--pri);padding-inline-start:12px}
-</style>
 <main id="lock">
   <div class="lockhero">
-    <svg viewBox="0 0 512 512" aria-hidden="true" class="logo">
-<rect width="512" height="512" rx="112" fill="#101614"/>
-<circle cx="256" cy="256" r="138" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="30"/>
-<path d="M256 118 A138 138 0 1 1 118 256" fill="none" stroke="#ffffff" stroke-width="30" stroke-linecap="round"/>
-<circle cx="118" cy="256" r="24" fill="#3fbf95"/>
-<path d="M214 214h84M214 256h84M214 298h52" stroke="#3fbf95" stroke-width="22" stroke-linecap="round"/>
-</svg>
-
-
-    <div><h1>קופה</h1><div class="mute">יודעת כמה נשאר לך, ועוזרת לא לחרוג</div></div>
+    <svg viewBox="0 0 512 512" aria-hidden="true" class="logo"><rect width="512" height="512" rx="112" fill="#1d2622"/><circle cx="256" cy="256" r="138" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="30"/><path d="M256 118 A138 138 0 1 1 118 256" fill="none" stroke="#ffffff" stroke-width="30" stroke-linecap="round"/><circle cx="118" cy="256" r="24" fill="#7fbfa6"/><path d="M214 214h84M214 256h84M214 298h52" stroke="#7fbfa6" stroke-width="22" stroke-linecap="round"/></svg>
+    <div><h1>קופה</h1><div class="mute">יודעת כמה נשאר לך, ועוצרת אותך לפני שמוציאים סתם</div></div>
   </div>
-
+  <div id="guardBanner" class="hide"></div>
   <section class="card" id="pickBox">
     <h2>מי נכנס?</h2>
     <div class="plist" id="plist"></div>
     <p class="mute" id="noProf">עוד אין פרופילים במכשיר הזה. צור את הראשון למטה.</p>
   </section>
-
   <section class="card hide" id="pinBox">
     <h2 id="pinTitle">הזן קוד</h2>
     <form id="pinForm">
@@ -84,7 +193,6 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
       <div class="row"><button type="submit">כניסה</button><button type="button" class="ghost" id="pinBack">חזרה</button></div>
     </form>
   </section>
-
   <section class="card" id="newBox">
     <h2>פרופיל חדש</h2>
     <form id="newForm">
@@ -98,7 +206,6 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
       <button type="submit">צור פרופיל</button>
     </form>
   </section>
-
   <section class="card">
     <details><summary><b>יש לי גיבוי ממכשיר אחר</b></summary>
     <form id="rsForm">
@@ -109,70 +216,51 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
       <button type="submit">שחזר פרופיל</button>
     </form></details>
   </section>
-  <p class="mute shield">פרטיות: הנתונים של כל פרופיל מוצפנים (AES‑256) בקוד שלו ונשמרים רק בדפדפן של המכשיר הזה. שום נתון לא נשלח לשרת, ואין חיבור לבנק עם סיסמה. בלי הקוד אי אפשר לשחזר אותם, אז כדאי לשמור גיבוי בהגדרות. הקוד פתוח לבדיקה ב-<a href="https://github.com/liors24/Kupa" style="color:var(--pri)">GitHub</a>, והדפדפן חוסם את האפליקציה מלשלוח מידע לכל כתובת.</p>
+  <p class="mute shield">פרטיות: הנתונים של כל פרופיל מוצפנים (AES‑256) בקוד שלו ונשמרים רק במכשיר הזה. שום נתון לא נשלח לשרת, ואין חיבור לבנק. בלי הקוד אי אפשר לשחזר אותם, אז כדאי לשמור גיבוי בהגדרות. הקוד פתוח לבדיקה ב-<a href="https://github.com/liors24/Kupa" style="color:var(--acc)">GitHub</a>.</p>
 </main>
 
-<style>
-#app header{display:flex;justify-content:space-between;align-items:center;gap:10px}
-#app header button{min-height:40px;padding:6px 12px}
-nav{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:color-mix(in srgb,var(--bg) 92%,transparent);padding:8px;border-top:1px solid var(--line);backdrop-filter:blur(6px);padding-bottom:max(8px,env(safe-area-inset-bottom))}
-nav button{background:transparent;color:var(--mute);padding:6px 2px;font-size:13px;font-weight:500}
-nav button[aria-current=true]{background:var(--soft);color:var(--pri);font-weight:700}
-.hero{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:8px 0 4px}
-.ring{width:min(72vw,300px);aspect-ratio:1}
-.ring .big{font:800 34px Rubik,sans-serif;fill:var(--ink)}
-.ring .small{font:500 14px Rubik,sans-serif;fill:var(--mute)}
-.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.kpi{background:var(--card);box-shadow:0 1px 2px #16302b0d;border:1px solid var(--line);border-radius:16px;padding:12px}
-.kpi b{display:block;font-size:24px;font-weight:800;line-height:1.2}
-.kpi span{font-size:13px;color:var(--mute)}
-.al{display:flex;gap:10px;padding:10px 12px;border-radius:12px;margin:8px 0;background:color-mix(in srgb,var(--ok) 12%,var(--card));border-inline-start:5px solid var(--ok)}
-.al.y{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 13%,var(--card))}.al.r{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
-.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
-.bar i{display:block;height:12px;border-radius:6px;background:var(--ok)}
-.bar i.n{background:var(--warn)}
-.bar em{font-style:normal;text-align:end}
-.tx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.tx .amt{font-weight:700;text-align:end}.tx .amt.p{color:var(--ok)}
-.tx .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;grid-column:1/-1}
-.tx select{width:auto;min-height:36px;padding:4px 8px;font-size:14px}
-.tx button{min-height:36px;padding:4px 10px;font-size:13px}
-.verdict{border-radius:16px;padding:16px;margin-top:12px}
-.verdict.g{background:color-mix(in srgb,var(--ok) 12%,var(--card));border:2px solid var(--ok)}.verdict.y{background:color-mix(in srgb,var(--warn) 13%,var(--card));border:2px solid var(--warn)}.verdict.r{background:color-mix(in srgb,var(--bad) 12%,var(--card));border:2px solid var(--bad)}
-.verdict h3{font-size:26px}
-.chk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
-.chk label{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px;margin:4px 0}
-.chk input{width:22px;min-height:22px}
-.sample{font-size:12px;color:var(--warn)}
-</style>
 <div id="app" class="hide">
 <main>
-  <header><div class="row" style="flex-wrap:nowrap"><svg viewBox="0 0 512 512" aria-hidden="true" class="logo">
-<rect width="512" height="512" rx="112" fill="#101614"/>
-<circle cx="256" cy="256" r="138" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="30"/>
-<path d="M256 118 A138 138 0 1 1 118 256" fill="none" stroke="#ffffff" stroke-width="30" stroke-linecap="round"/>
-<circle cx="118" cy="256" r="24" fill="#3fbf95"/>
-<path d="M214 214h84M214 256h84M214 298h52" stroke="#3fbf95" stroke-width="22" stroke-linecap="round"/>
-</svg>
-
-<div><div class="mute">שלום,</div><h2 id="who" style="margin:0"></h2></div></div><button class="ghost" id="lockBtn" style="min-height:36px;padding:4px 12px;font-size:14px">נעל</button></header>
+  <header><div class="row" style="flex-wrap:nowrap"><svg viewBox="0 0 512 512" aria-hidden="true" class="logo"><rect width="512" height="512" rx="112" fill="#1d2622"/><circle cx="256" cy="256" r="138" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="30"/><path d="M256 118 A138 138 0 1 1 118 256" fill="none" stroke="#ffffff" stroke-width="30" stroke-linecap="round"/><circle cx="118" cy="256" r="24" fill="#7fbfa6"/><path d="M214 214h84M214 256h84M214 298h52" stroke="#7fbfa6" stroke-width="22" stroke-linecap="round"/></svg>
+  <div><div class="mute">שלום,</div><h2 id="who" style="margin:0"></h2></div></div><button class="ghost" id="lockBtn" style="min-height:38px;padding:4px 14px;font-size:14px">נעל</button></header>
 
   <section id="t-home">
     <div class="hero">
-      <div class="dial" role="img" aria-label="כמה נשאר מהתקציב החודשי">
-        <div class="face">
-          <svg viewBox="0 0 200 200" aria-hidden="true"><circle id="ringArc" cx="100" cy="100" r="92" fill="none" style="stroke:var(--ok)" stroke-width="9" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="0 534"/></svg>
-          <div class="knob"><span class="mute">נשאר החודש</span><b id="ringVal"></b><span id="ringSub" class="mute"></span></div>
-        </div>
+      <div class="dial" role="img" aria-label="כמה נשאר להוצאות החודש"><div class="face"><svg viewBox="0 0 200 200" id="mainGauge"></svg>
+        <div class="read"><span>נשאר להוצאות החודש</span><b id="ringVal">0</b><span id="ringSub"></span></div></div></div>
+      <div class="chips">
+        <div class="chip"><b id="cDay"></b><span>מותר היום</span></div>
+        <div class="chip"><b id="cBal"></b><span>בעו״ש עכשיו</span></div>
+        <div class="chip"><b id="cFc"></b><span>צפי לפני המשכורת</span></div>
       </div>
-      <div id="sampleNote" class="sample hide">מוצגים נתוני דוגמה – אפשר למחוק אותם בהגדרות</div>
+      <div class="qa"><button class="acc" id="goCheck">רגע לפני שקונים</button><button class="ghost" id="goAdd">הוספת הוצאה</button></div>
+      <div id="sampleNote" class="sample hide" style="margin-top:8px">מוצגים נתוני דוגמה. אפשר למחוק אותם בהגדרות.</div>
     </div>
-    <div class="kpis" id="kpis"></div>
+    <div class="card"><h2>חיובים קרובים</h2><div class="tl" id="upcoming"></div></div>
     <div class="card"><h2>מה לעשות עכשיו</h2><ol class="todo" id="todo"></ol></div>
     <div class="card"><h2>התראות</h2><div id="alerts"></div></div>
-    <div class="card"><h2>לאן הלך הכסף החודש</h2><div class="mute">כהה = הכרחי · כתום = לא הכרחי</div><div id="cats"></div></div>
+    <div class="mini" id="minis"></div>
+    <div class="card"><h2>לאן הולך הכסף מול התכנון</h2><div id="cats"></div></div>
     <div class="card"><h2>תנועות אחרונות</h2><div id="txs"></div>
-      <div id="empty" class="hide"><p class="mute">עוד אין תנועות. הוסף הוצאה, ייבא קובץ מהבנק, או נסה איך זה נראה:</p><button class="ghost" id="demoBtn">טען נתוני דוגמה</button></div>
+      <div id="empty" class="hide"><p class="mute">עוד אין תנועות. הוסף הוצאה, או נסה איך זה נראה:</p><button class="ghost" id="demoBtn">טען נתוני דוגמה</button></div>
+    </div>
+  </section>
+
+  <section id="t-bills" class="hide">
+    <div class="card"><h2>חיובים קבועים</h2><p class="mute" id="billSum"></p><div id="bills"></div>
+      <details style="margin-top:10px"><summary><b>הוספת חיוב קבוע</b></summary>
+      <form id="billForm">
+        <label for="bName">שם</label><input id="bName" maxlength="40" placeholder="למשל: נטפליקס, חשמל, ביטוח רכב" required>
+        <div class="grid2"><div><label for="bAmt">סכום (₪)</label><input id="bAmt" type="number" inputmode="decimal" min="0" required></div>
+        <div><label for="bDay">יום בחודש</label><input id="bDay" type="number" inputmode="numeric" min="1" max="31" value="1"></div></div>
+        <label class="row" style="color:var(--ink);gap:12px"><input type="checkbox" class="sw" id="bEss"> חיוב הכרחי</label>
+        <button type="submit">הוסף</button>
+      </form></details>
+    </div>
+    <div class="card"><h2>תזכורת לפני כל חיוב</h2>
+      <p class="mute">קופה מוסיפה את החיובים ליומן של האייפון, עם תזכורת יומיים לפני כל חיוב לא הכרחי ויום לפני חיוב הכרחי. כך מקבלים התראה אמיתית גם כשהאפליקציה סגורה, ומספיקים לבטל לפני שהכסף יורד.</p>
+      <div class="row"><button id="icsBtn">הוסף ליומן עם תזכורות</button><button class="ghost" id="notifBtn">התראות כשהאפליקציה פתוחה</button></div>
+      <p class="mute" id="notifMsg"></p>
     </div>
   </section>
 
@@ -188,14 +276,16 @@ nav button[aria-current=true]{background:var(--soft);color:var(--pri);font-weigh
         <div><label for="aCat">קטגוריה</label><select id="aCat"></select></div>
         <div><label for="aDate">תאריך</label><input id="aDate" type="date"></div>
       </div>
-      <p class="mute">אם הגדרת יתרת עו״ש, היא תתעדכן לפי התנועה.</p>
+      <p class="mute">יתרת העו״ש מתעדכנת לפי התנועה.</p>
       <button type="submit">שמור</button>
     </form>
   </section>
 
-  <section id="t-check" class="hide card">
+  <section id="t-check" class="hide">
+    <div id="guardCard"></div>
+    <div class="card">
     <h2>רגע לפני שקונים</h2>
-    <p class="mute">בדוק אם קנייה מתאימה לתקציב לפני שאתה מוציא.</p>
+    <p class="mute">כמה זה עולה? קופה תגיד אם זה מסתדר עם התקציב ועם העו״ש.</p>
     <form id="chkForm">
       <div class="grid2">
         <div><label for="cAmt">כמה זה עולה (₪)</label><input id="cAmt" type="number" inputmode="decimal" min="0" step="0.01" required></div>
@@ -205,109 +295,89 @@ nav button[aria-current=true]{background:var(--soft);color:var(--pri);font-weigh
       <button type="submit">בדוק</button>
     </form>
     <div id="verdict"></div>
+    </div>
   </section>
 
-  <section id="t-imp" class="hide card">
-    <h2>ייבוא תנועות עו״ש</h2>
-    <p class="mute">באתר או באפליקציה של הבנק: עו״ש ← תנועות בחשבון ← ייצוא לאקסל. בחר כאן את הקובץ (xlsx, xls או csv). הקובץ נקרא רק בתוך הדפדפן ולא עולה לשום מקום. תנועות כפולות מסוננות אוטומטית.</p>
-    <label for="iFile">קובץ מהבנק או מחברת האשראי</label>
-    <input id="iFile" type="file" accept=".csv,.txt,.xlsx,.xls">
-    <label for="iPaste">או הדבק כאן טבלה (מועתקת מאקסל)</label>
-    <textarea id="iPaste" placeholder="תאריך, תיאור, חובה, זכות, יתרה"></textarea>
-    <button id="iBtn" type="button">ייבא מהטקסט</button>
-    <p id="iMsg" role="status"></p>
+  <section id="t-path" class="hide">
+    <div class="card"><h2>המסלול שלך</h2><ol class="steps" id="steps"></ol></div>
+    <div class="card"><h2>חיסכון והשקעה</h2>
+      <div class="grid2">
+        <div><label for="pSaved">כמה כבר חסכת (₪)</label><input id="pSaved" type="number" inputmode="decimal" min="0"></div>
+        <div><label for="pMonthly">חיסכון חודשי (₪)</label><input id="pMonthly" type="number" inputmode="decimal" min="0"></div>
+      </div>
+      <div class="grid2">
+        <div><label for="pYears">לכמה שנים</label><input id="pYears" type="number" inputmode="numeric" min="1" max="40" value="10"></div>
+        <div><label for="pRet">תשואה שנתית משוערת (%)</label><input id="pRet" type="number" inputmode="decimal" min="0" max="15" step="0.5" value="4"></div>
+      </div>
+      <div id="proj" style="margin-top:14px"></div>
+      <p class="mute">חישוב לדוגמה בלבד, לפני מסים ודמי ניהול. תשואה בעבר אינה מבטיחה תשואה בעתיד, וזה לא ייעוץ השקעות.</p>
+    </div>
+    <div class="card"><h2>מעקב חודשי</h2><div id="history"></div></div>
   </section>
 
   <section id="t-set" class="hide">
-    <div class="card"><h2>תקציב והתראות</h2>
+    <div class="card"><h2>התכנון שלי</h2>
+      <p class="mute" id="planSum"></p>
+      <button type="button" class="ghost" id="rerunWiz">עבור שוב על השאלון</button>
+    </div>
+    <div class="card"><h2>תקציב ויתרה</h2>
       <form id="setForm">
         <div class="grid2">
-          <div><label for="sBudget">תקציב חודשי להוצאות (₪)</label><input id="sBudget" type="number" inputmode="decimal" min="0"></div>
+          <div><label for="sBudget">תקציב חודשי להוצאות שוטפות (₪)</label><input id="sBudget" type="number" inputmode="decimal" min="0"></div>
           <div><label for="sBig">התרע על הוצאה לא הכרחית מעל (₪)</label><input id="sBig" type="number" inputmode="decimal" min="0"></div>
         </div>
-        <label for="sBal">יתרת עו״ש נוכחית (₪, אפשר במינוס)</label><input id="sBal" type="number" inputmode="decimal" step="0.01">
-        <label>קטגוריות שנחשבות הכרחיות</label><div class="chk" id="sEss"></div>
-        <button type="submit">שמור הגדרות</button>
+        <label for="sBal">יתרת עו״ש עכשיו (₪, אפשר במינוס)</label><input id="sBal" type="number" inputmode="decimal" step="0.01">
+        <p class="mute" id="balAt"></p>
+        <label>קטגוריות שנחשבות הכרחיות</label><div class="chk" id="sEss" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px"></div>
+        <button type="submit" style="margin-top:12px">שמור</button>
       </form>
     </div>
+    <div class="card"><h2>שומר בזמן אמת</h2>
+      <p class="mute">באייפון אפשר לגרום לקופה להיפתח לבד ברגע שפותחים את וולט, אמזון, עלי אקספרס או כל אפליקציית קניות, ולהראות כמה נשאר לך בדיוק לפני שמזמינים.</p>
+      <ol class="guide mute">
+        <li>פתח את אפליקציית <b>קיצורים</b> (Shortcuts) ← <b>אוטומציה</b> ← <b>+</b> ← <b>אפליקציה</b>.</li>
+        <li>בחר את האפליקציות (למשל וולט), סמן <b>נפתחת</b> ו<b>הפעל מיד</b>.</li>
+        <li>הוסף פעולה <b>פתח כתובות URL</b> והדבק את הקישור המתאים מכאן:</li>
+      </ol>
+      <div id="guardLinks"></div>
+      <p class="mute" style="margin-top:12px"><b>ווידג'ט במסך הבית:</b> באותה אפליקציית קיצורים צור קיצור עם הפעולה "פתח כתובות URL" והקישור הכללי, ואז הוסף את הווידג'ט של קיצורים למסך הבית. לחיצה עליו פותחת את קופה ישר על "רגע לפני שקונים".</p>
+    </div>
+    <div class="card"><h2>ייבוא מקובץ (לא חובה)</h2>
+      <p class="mute">אם בא לך, אפשר עדיין לייבא תנועות מקובץ אקסל של הבנק. הקובץ נקרא רק בתוך הטלפון.</p>
+      <input id="iFile" type="file" accept=".csv,.txt,.xlsx,.xls">
+      <label for="iPaste">או הדבק טבלה</label><textarea id="iPaste" placeholder="תאריך, תיאור, חובה, זכות, יתרה"></textarea>
+      <button id="iBtn" type="button" class="ghost" style="margin-top:8px">ייבא מהטקסט</button>
+      <p id="iMsg" role="status"></p>
+    </div>
     <div class="card"><h2>גיבוי</h2>
-      <p class="mute">הגיבוי מוצפן בקוד שלך. העתק ושמור אותו (למשל בהערה פרטית). כך גם מעבירים את הנתונים למכשיר אחר: במסך הכניסה שם בוחרים "יש לי גיבוי ממכשיר אחר".</p>
-      <div class="row"><button type="button" id="bkCopy">העתק גיבוי</button></div>
-      <textarea id="bkOut" readonly class="hide" aria-label="טקסט הגיבוי"></textarea>
+      <p class="mute">הגיבוי מוצפן בקוד שלך. כך גם מעבירים את הנתונים למכשיר אחר: במסך הכניסה בוחרים "יש לי גיבוי ממכשיר אחר".</p>
+      <button type="button" id="bkCopy">העתק גיבוי</button>
+      <textarea id="bkOut" readonly class="hide" aria-label="טקסט הגיבוי" style="margin-top:8px"></textarea>
       <label for="bkIn">שחזור מגיבוי לפרופיל הזה</label><textarea id="bkIn"></textarea>
-      <button type="button" class="ghost" id="bkRestore">שחזר</button>
+      <button type="button" class="ghost" id="bkRestore" style="margin-top:8px">שחזר</button>
     </div>
     <div class="card"><h2>ניקוי</h2>
       <div class="row"><button type="button" class="ghost" id="clrDemo">מחק נתוני דוגמה</button><button type="button" class="danger" id="delProf">מחק פרופיל</button></div>
-      <p class="mute">המכשיר ננעל לבד אחרי 3 דקות בלי פעילות.</p>
+      <p class="mute">האפליקציה ננעלת לבד אחרי 3 דקות בלי פעילות.</p>
     </div>
   </section>
 </main>
 <nav id="nav">
   <button data-t="home" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>סקירה</button>
-  <button data-t="add"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>הוספה</button>
-  <button data-t="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>לפני קנייה</button>
-  <button data-t="imp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>ייבוא</button>
+  <button data-t="bills"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>חיובים</button>
+  <button data-t="add" class="plus" aria-label="הוספה"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></span></button>
+  <button data-t="path"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l5-6 4 3 7-9"/><path d="M15 7h5v5"/></svg>מסלול</button>
   <button data-t="set"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>הגדרות</button>
 </nav>
 </div>
 
-<style>
-#modal{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:16px;z-index:9}
-#modal .card{max-width:420px;width:100%}
-#toast{position:fixed;inset-inline:16px;bottom:84px;margin:auto;max-width:420px;background:var(--ink);color:var(--bg);font-weight:700;padding:12px 16px;border-radius:12px;z-index:10;text-align:center}
-</style>
-<style>
-.card,.kpi{border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);background:var(--card)}
-input,select,textarea{border:1px solid var(--line);border-radius:10px;background:var(--card);box-shadow:none}
-input:focus,select:focus,textarea:focus{border-color:var(--acc)}
-button{border-radius:10px;font-weight:600;transition:opacity .15s,transform .1s}
-button:active{transform:scale(.98);opacity:.85}
-button.ghost{border:1px solid var(--line);background:var(--card)}
-.plist button{background:var(--card);border:1px solid var(--line);color:var(--ink);font-weight:500}
-nav{grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);background:color-mix(in srgb,var(--card) 92%,transparent);box-shadow:none}
-nav button{display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:500;color:var(--mute);background:none;box-shadow:none;padding:6px 0}
-nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-nav button[aria-current=true]{background:none;color:var(--ink);font-weight:600;box-shadow:none}
-nav button[aria-current=true] svg{stroke:var(--acc)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:20px 0 8px}
-.dial{width:min(68vw,250px);aspect-ratio:1;border-radius:50%;padding:10px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
-.face{position:relative;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,var(--card) 60%,var(--soft) 61%);box-shadow:inset 0 2px 6px #00000014}
-.face svg{position:absolute;inset:0;width:100%;height:100%}
-#ringArc{transition:stroke-dasharray .8s ease}
-.knob{position:absolute;inset:16%;border-radius:50%;display:grid;place-content:center;text-align:center}
-.knob b{font-size:clamp(26px,8vw,34px);font-weight:700;line-height:1.1;letter-spacing:-.02em}
-.knob .mute{font-size:12px}
-.kpi{padding:14px}
-.kpi b{font-size:22px;font-weight:700;letter-spacing:-.01em}
-.pill{height:4px;border-radius:2px;margin-top:12px;background:var(--track)}
-.pill i{display:block;height:100%;border-radius:2px;transition:width .6s ease}
-.bar{grid-template-columns:8.5em minmax(0,1fr) 5.5em}
-.bar .pill{margin:0;height:6px;border-radius:3px}
-.bar .pill i{background:var(--ink);opacity:.8}.bar .pill i.n{background:var(--warn);opacity:1}
-.al{background:none;border:0;border-inline-start:3px solid var(--ok);border-radius:0;padding:4px 12px;margin:10px 0}
-.al.y{border-color:var(--warn);background:none}.al.r{border-color:var(--bad);background:none}
-.verdict{border:1px solid var(--line)!important;background:var(--card)!important;box-shadow:var(--sh)}
-.verdict.g h3{color:var(--ok)}.verdict.y h3{color:var(--warn)}.verdict.r h3{color:var(--bad)}
-.verdict h3{font-size:22px!important}
-.chk input{appearance:none;-webkit-appearance:none;width:40px;min-height:24px;height:24px;padding:0;border-radius:12px;position:relative;flex:none;cursor:pointer;background:var(--track);border:0}
-.chk input::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:inset-inline-start .2s}
-.chk input:checked{background:var(--acc)}
-.chk input:checked::after{inset-inline-start:18px}
-.todo{list-style:none;margin:0;padding:0;counter-reset:t}
-.todo li{counter-increment:t;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
-.todo li:last-child{border-bottom:0}
-.todo li::before{content:counter(t);width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);font-size:13px;font-weight:600;display:grid;place-items:center;margin-top:1px}
-.todo b{display:block;font-weight:600}
-.todo span{font-size:14px;color:var(--mute)}
-.todo em{font-style:normal;font-weight:600;color:var(--ok);white-space:nowrap;font-size:14px}
-.lockhero .logo{width:64px;height:64px;border-radius:15px;box-shadow:var(--sh)}
-.logo{border-radius:9px}
-.shield{border-inline-start:2px solid var(--line)!important}
-#modal .card{background:var(--card)}
-.sample{color:var(--mute)!important}
-</style>
-<div id="modal" class="hide"><div class="card"><p id="mText"></p><div class="row"><button class="danger" id="mYes">כן, מחק</button><button class="ghost" id="mNo">ביטול</button></div></div></div>
+<div id="wiz" class="hide"><main>
+  <div><div class="wprog" id="wprog"></div><div class="mute" id="wcount"></div></div>
+  <div class="wbody"><div id="wstep"></div></div>
+  <div class="wnav"><button type="button" class="ghost" id="wBack">חזרה</button><button type="button" id="wNext">המשך</button></div>
+</main></div>
+
+<div id="modal" class="hide"><div class="card"><p id="mText"></p><div class="row"><button class="danger" id="mYes">כן</button><button class="ghost" id="mNo">ביטול</button></div></div></div>
 <div id="toast" class="hide" role="status"></div>
 
 <script>
@@ -322,124 +392,305 @@ const nf=new Intl.NumberFormat('he-IL',{style:'currency',currency:'ILS',maximumF
 const fm=n=>nf.format(Math.round(n||0));
 const pc=n=>Math.round(n*100)+'%';
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const uid=()=>b64(crypto.getRandomValues(new Uint8Array(9))).replace(/[+/=]/g,'x');
+const DAYS=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const CATS=['סופר ומזון','דיור וחשבונות','תחבורה','בריאות','חינוך וילדים','מסעדות ובילויים','משלוחים','קניות ואופנה','מנויים','אחר'];
 const ESS=['סופר ומזון','דיור וחשבונות','תחבורה','בריאות','חינוך וילדים'];
+const VAR=[['סופר ומזון',2000],['תחבורה',600],['בריאות',200],['מסעדות ובילויים',500],['משלוחים',300],['קניות ואופנה',400],['חינוך וילדים',0],['אחר',300]];
+const PRESETS=[['שכירות / משכנתא','דיור וחשבונות',1,1],['חשמל','דיור וחשבונות',15,1],['מים','דיור וחשבונות',20,1],['ארנונה','דיור וחשבונות',1,1],['ועד בית','דיור וחשבונות',1,1],['סלולר','דיור וחשבונות',10,1],['אינטרנט / טלוויזיה','דיור וחשבונות',10,1],['ביטוחים','דיור וחשבונות',10,1],['גן / חינוך','חינוך וילדים',1,1],['הלוואה','דיור וחשבונות',10,1],['רכב (ליסינג / טסט / ביטוח)','תחבורה',10,1],['חדר כושר','מנויים',1,0],['נטפליקס','מנויים',5,0],['ספוטיפיי','מנויים',5,0],['דיסני+ / אפל / יוטיוב','מנויים',5,0]];
+const GOALS=[['minus','לצאת מהמינוס'],['control','לשלוט בהוצאות ולהפסיק לבזבז'],['cushion','לבנות כרית ביטחון'],['goal','לחסוך לדבר מסוים (טיול, רכב, דירה)'],['invest','להתחיל להשקיע לטווח ארוך']];
 const KW=[[/סופר.?פארם|מכבי|כללית|מאוחדת|לאומית|בית מרקחת|רופא|super-?pharm/i,'בריאות'],[/וולט|wolt|תן ביס|10bis|סיבוס|cibus|משלוח/i,'משלוחים'],[/שופרסל|רמי לוי|ויקטורי|יוחננוף|אושר עד|טיב טעם|יינות ביתן|חצי חינם|מכולת|קרפור|carrefour|סופר|shufersal/i,'סופר ומזון'],[/netflix|נטפליקס|spotify|ספוטיפיי|apple\.com|itunes|youtube|disney|מנוי|chatgpt|openai|google one/i,'מנויים'],[/פז |דלק|סונול|דור אלון|רב.?קו|רכבת|gett|yango|מונית|חניה|פנגו|כביש 6|אגד|דן /i,'תחבורה'],[/חשמל|מים|ארנונה|בזק|פרטנר|סלקום|הוט|גז|ועד בית|שכירות|שכ"ד|משכנתא|ביטוח|partner|cellcom/i,'דיור וחשבונות'],[/גן |צהרון|בית ספר|חוג|מעון/i,'חינוך וילדים'],[/zara|castro|קסטרו|h&m|fox|פוקס|aliexpress|amazon|אמזון|shein|terminal|איקאה|ikea|ksp|באג|next/i,'קניות ואופנה'],[/קפה|ארומה|מסעדה|בר |פאב|סינמה|קולנוע|פיצה|בורגר|מקדונלד|שווארמה|סושי/i,'מסעדות ובילויים']];
 const guess=d=>{for(const[r,c]of KW)if(r.test(d||''))return c;return 'אחר'};
 
 let S=null,pick=null,fails=0,waitUntil=0,last=Date.now();
+const qs=new URLSearchParams(location.search);let pendingGuard=qs.get('g');
 const profiles=()=>{try{return JSON.parse(LS.get('kupa.profiles')||'[]')}catch(e){return[]}};
 const setProfiles=p=>LS.set('kupa.profiles',JSON.stringify(p));
-const newData=()=>({v:1,budget:6000,big:400,balance:null,ess:[...ESS],tx:[]});
+const newData=()=>({v:2,budget:0,big:300,balance:null,balAt:null,ess:[...ESS],tx:[],prof:{goals:[],income:0,payday:10,done:false,startAt:null},fixed:[],plan:{},save:{monthly:0,saved:0,goalName:'',goalAmt:0,goalDate:'',invest:'cushion'},guard:{saved:0,times:0}});
+function migrate(d){const n=newData();for(const k in n)if(d[k]==null)d[k]=n[k];d.prof=Object.assign(n.prof,d.prof);d.save=Object.assign(n.save,d.save);d.guard=Object.assign(n.guard,d.guard);if(d.v<2){d.v=2;if(d.tx.length||d.balance!=null)d.prof.done=d.prof.done||false}return d}
 
 async function deriveKey(pin,salt){const base=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 async function seal(key,obj){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(obj)));return JSON.stringify({iv:b64(iv),ct:b64(ct)})}
 async function open_(key,txt){const o=JSON.parse(txt);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(o.iv)},key,ub64(o.ct));return JSON.parse(dec.decode(pt))}
-async function save(){if(!S)return;const ok=LS.set('kupa.p.'+S.id,await seal(S.key,S.d));if(!ok)toast('לא הצלחתי לשמור במכשיר – שמור גיבוי בהגדרות')}
+async function save(){if(!S)return;const ok=LS.set('kupa.p.'+S.id,await seal(S.key,S.d));if(!ok)toast('לא הצלחתי לשמור במכשיר. שמור גיבוי בהגדרות')}
 
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.remove('hide');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.add('hide'),3200)}
-function ask(text,yes){$('#mText').textContent=text;$('#modal').classList.remove('hide');$('#mYes').onclick=()=>{$('#modal').classList.add('hide');yes()};$('#mNo').onclick=()=>$('#modal').classList.add('hide')}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.remove('hide');e.style.animation='none';void e.offsetWidth;e.style.animation='';clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.add('hide'),3400)}
+function ask(text,yes,yesLabel){$('#mText').textContent=text;$('#mYes').textContent=yesLabel||'כן';$('#modal').classList.remove('hide');$('#mYes').onclick=()=>{$('#modal').classList.add('hide');yes()};$('#mNo').onclick=()=>$('#modal').classList.add('hide')}
+
+/* ---------- motion helpers ---------- */
+function countUp(el,to,f=fm){const from=el._v??0;el._v=to;if(reduce||from===to){el.textContent=f(to);return}const t0=performance.now(),D=900;
+  const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=f(from+(to-from)*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+// a 270° gauge: track, ticks, progress arc
+function gaugeSVG(r,w,ticks){const L=2*Math.PI*r,A=L*.75;let t='';if(ticks)for(let i=0;i<=ticks;i++){const a=(135+270*i/ticks)*Math.PI/180,r1=r-w/2-6,r2=r1-(i%5?4:8);t+=`<line x1="${100+r1*Math.cos(a)}" y1="${100+r1*Math.sin(a)}" x2="${100+r2*Math.cos(a)}" y2="${100+r2*Math.sin(a)}" stroke="var(--mute)" stroke-opacity="${i%5?.35:.7}" stroke-width="1.4"/>`}
+  return `<circle cx="100" cy="100" r="${r}" fill="none" stroke="var(--track)" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${A} ${L}" transform="rotate(135 100 100)"/>${t}<circle class="g-arc" cx="100" cy="100" r="${r}" fill="none" stroke="var(--acc)" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="0 ${L}" transform="rotate(135 100 100)" data-a="${A}" data-l="${L}"/>`}
+function setArc(svg,p,col){const c=svg.querySelector('.g-arc');if(!c)return;const A=+c.dataset.a,L=+c.dataset.l;c.style.stroke=col;requestAnimationFrame(()=>requestAnimationFrame(()=>c.setAttribute('stroke-dasharray',`${Math.max(0.001,Math.min(1,p))*A} ${L}`)))}
+const tone=(p,g,y)=>p<=g?'var(--acc)':p<=y?'var(--warn)':'var(--bad)';
 
 /* ---------- lock screen ---------- */
-function showLock(){S=null;$('#app').classList.add('hide');$('#lock').classList.remove('hide');$('#pinBox').classList.add('hide');$('#pickBox').classList.remove('hide');$$('#lock input').forEach(i=>i.value='');$('#bkOut').value='';const p=profiles();$('#plist').innerHTML=p.map(x=>`<button type="button" data-id="${esc(x.id)}"><span>${esc(x.name)}</span><span>←</span></button>`).join('');$('#noProf').classList.toggle('hide',p.length>0)}
-$('#plist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick=profiles().find(p=>p.id===b.dataset.id);if(!pick)return;$('#pinTitle').textContent='הקוד של '+pick.name;$('#pickBox').classList.add('hide');$('#pinBox').classList.remove('hide');$('#pinErr').textContent='';$('#pinIn').focus()});
+function showLock(){S=null;$('#app').classList.add('hide');$('#wiz').classList.add('hide');$('#lock').classList.remove('hide');$('#pinBox').classList.add('hide');$('#pickBox').classList.remove('hide');$$('#lock input').forEach(i=>i.value='');$('#bkOut').value='';const p=profiles();$('#plist').innerHTML=p.map(x=>`<button type="button" data-id="${esc(x.id)}"><span>${esc(x.name)}</span><span>←</span></button>`).join('');$('#noProf').classList.toggle('hide',p.length>0);
+  const gb=$('#guardBanner');if(pendingGuard){gb.textContent=pendingGuard==='check'?'רגע לפני שקונים: הכנס קוד ונבדוק כמה נשאר לך.':`עצור רגע לפני ${pendingGuard}: הכנס קוד ונבדוק כמה נשאר לך.`;gb.classList.remove('hide')}else gb.classList.add('hide');
+  if(p.length===1&&pendingGuard){pick=p[0];openPin()}}
+function openPin(){$('#pinTitle').textContent='הקוד של '+pick.name;$('#pickBox').classList.add('hide');$('#pinBox').classList.remove('hide');$('#pinErr').textContent='';$('#pinIn').focus()}
+$('#plist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick=profiles().find(p=>p.id===b.dataset.id);if(pick)openPin()});
 $('#pinBack').onclick=showLock;
 $('#pinForm').addEventListener('submit',async e=>{e.preventDefault();if(Date.now()<waitUntil){$('#pinErr').textContent='יותר מדי ניסיונות. נסה שוב בעוד '+Math.ceil((waitUntil-Date.now())/1000)+' שניות';return}
   const pin=$('#pinIn').value;$('#pinErr').textContent='בודק…';
-  try{const key=await deriveKey(pin,ub64(pick.salt));const d=await open_(key,LS.get('kupa.p.'+pick.id));fails=0;enter(pick,key,d)}
+  try{const key=await deriveKey(pin,ub64(pick.salt));const d=await open_(key,LS.get('kupa.p.'+pick.id));fails=0;enter(pick,key,migrate(d))}
   catch(err){fails++;if(fails>=5){waitUntil=Date.now()+30000*Math.pow(2,fails-5)}$('#pinErr').textContent='קוד שגוי';$('#pinIn').value=''}});
 $('#newForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('#npName').value.trim(),a=$('#npPin').value,b=$('#npPin2').value;
   if(!name)return $('#npErr').textContent='צריך שם';if(!/^\d{4,8}$/.test(a))return $('#npErr').textContent='הקוד צריך להיות 4 עד 8 ספרות';if(a!==b)return $('#npErr').textContent='הקודים לא תואמים';
   if(!window.crypto?.subtle)return $('#npErr').textContent='הדפדפן הזה לא תומך בהצפנה, נסה דפדפן אחר';
   $('#npErr').textContent='יוצר…';const salt=crypto.getRandomValues(new Uint8Array(16));const prof={id:uid(),name,salt:b64(salt)};const key=await deriveKey(a,salt);const d=newData();
-  if(!LS.set('kupa.p.'+prof.id,await seal(key,d))){$('#npErr').textContent='הדפדפן חוסם שמירה מקומית, אז הנתונים לא יישמרו אחרי סגירה';}
+  if(!LS.set('kupa.p.'+prof.id,await seal(key,d)))$('#npErr').textContent='הדפדפן חוסם שמירה מקומית, אז הנתונים לא יישמרו אחרי סגירה';
   setProfiles([...profiles(),prof]);$('#npErr').textContent='';enter(prof,key,d)});
-
 $('#rsForm').addEventListener('submit',async e=>{e.preventDefault();const er=$('#rsErr');try{const o=JSON.parse(atob($('#rsTxt').value.trim().replace(/^KUPA1:/,'')));const name=$('#rsName').value.trim()||'פרופיל משוחזר';er.textContent='בודק…';
-  const key=await deriveKey($('#rsPin').value,ub64(o.salt));const d=await open_(key,o.data);const prof={id:uid(),name,salt:o.salt};LS.set('kupa.p.'+prof.id,await seal(key,d));setProfiles([...profiles(),prof]);er.textContent='';$('#rsTxt').value='';enter(prof,key,d)}
+  const key=await deriveKey($('#rsPin').value,ub64(o.salt));const d=migrate(await open_(key,o.data));const prof={id:uid(),name,salt:o.salt};LS.set('kupa.p.'+prof.id,await seal(key,d));setProfiles([...profiles(),prof]);er.textContent='';$('#rsTxt').value='';enter(prof,key,d)}
   catch(err){er.textContent='הגיבוי לא תקין או שהקוד שגוי'}});
-function enter(p,key,d){S={id:p.id,name:p.name,key,d};$('#lock').classList.add('hide');$('#app').classList.remove('hide');$('#who').textContent=p.name;$$('#lock input').forEach(i=>i.value='');tab('home');fillSettings();last=Date.now()}
+function enter(p,key,d){S={id:p.id,name:p.name,key,d};$('#lock').classList.add('hide');$('#app').classList.remove('hide');$('#who').textContent=p.name;$$('#lock input').forEach(i=>i.value='');last=Date.now();
+  if(syncAuto())save();fillSettings();
+  if(!d.prof.done){openWiz();return}
+  if(pendingGuard){openGuard(pendingGuard);pendingGuard=null;history.replaceState(null,'',location.pathname);return}
+  tab('home');notifyUpcoming()}
 $('#lockBtn').onclick=showLock;
 for(const ev of['pointerdown','keydown','scroll'])addEventListener(ev,()=>last=Date.now(),{passive:true});
 setInterval(()=>{if(S&&Date.now()-last>180000)showLock()},10000);
 let hiddenAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(S&&hiddenAt&&Date.now()-hiddenAt>60000)showLock()});
 
 /* ---------- tabs ---------- */
-function tab(t){$$('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===t));['home','add','check','imp','set'].forEach(x=>$('#t-'+x).classList.toggle('hide',x!==t));if(t==='home')render();scrollTo(0,0)}
+const TABS=['home','bills','add','check','path','set'];
+function tab(t){$$('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===t||(t==='check'&&b.dataset.t==='home')));TABS.forEach(x=>{const el=$('#t-'+x);el.classList.toggle('hide',x!==t);if(x===t){el.classList.remove('tabin');void el.offsetWidth;el.classList.add('tabin')}});
+  if(t==='home')render();if(t==='bills')renderBills();if(t==='path')renderPath();if(t==='set')fillSettings();scrollTo(0,0)}
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)});
+$('#goCheck').onclick=()=>{$('#guardCard').innerHTML='';tab('check')};$('#goAdd').onclick=()=>tab('add');
 const catOpts=(sel,auto)=>(auto?'<option value="auto">זיהוי אוטומטי</option>':'')+CATS.map(c=>`<option${c===sel?' selected':''}>${c}</option>`).join('');
 $('#aCat').innerHTML=catOpts(null,true);$('#cCat').innerHTML=catOpts('קניות ואופנה');$('#aDate').value=ymd(new Date());
 
-/* ---------- numbers ---------- */
+/* ---------- money model ---------- */
+const fixedTotal=d=>d.fixed.filter(f=>f.on).reduce((a,f)=>a+f.amt,0);
+function dueDate(y,m,day){const dim=new Date(y,m+1,0).getDate();return new Date(y,m,Math.min(day,dim))}
+// charges and the salary that fell due since the plan started are written as transactions, and move the balance
+function syncAuto(){const d=S.d;if(!d.prof.startAt)return false;const start=pd(d.prof.startAt),today=new Date();today.setHours(0,0,0,0);let changed=false;
+  const have=new Set(d.tx.filter(t=>t.auto).map(t=>t.auto));
+  for(let y=start.getFullYear(),m=start.getMonth();y<today.getFullYear()||(y===today.getFullYear()&&m<=today.getMonth());m===11?(y++,m=0):m++){
+    const items=d.fixed.filter(f=>f.on).map(f=>({k:f.id,date:dueDate(y,m,f.day),amt:-f.amt,desc:f.name,cat:f.cat,fixed:1}));
+    if(d.prof.income>0)items.push({k:'inc',date:dueDate(y,m,d.prof.payday),amt:d.prof.income,desc:'משכורת',cat:'הכנסה'});
+    for(const it of items){const key=it.k+'@'+y+'-'+(m+1);if(have.has(key)||it.date<=start||it.date>today)continue;
+      d.tx.push({id:uid(),date:ymd(it.date),desc:it.desc,amt:it.amt,cat:it.cat,fixed:it.fixed||0,auto:key});have.add(key);changed=true;
+      if(d.balance!=null&&(!d.balAt||ymd(it.date)>d.balAt))d.balance+=it.amt}}
+  return changed}
+function nextPayday(){const d=S.d,t=new Date();t.setHours(0,0,0,0);let p=dueDate(t.getFullYear(),t.getMonth(),d.prof.payday||1);if(p<=t)p=dueDate(t.getFullYear(),t.getMonth()+1,d.prof.payday||1);return p}
+function upcoming(n){const d=S.d,t=new Date();t.setHours(0,0,0,0);const end=new Date(t.getTime()+n*864e5),out=[];
+  for(let k=0;k<2;k++){const y=t.getFullYear(),m=t.getMonth()+k;for(const f of d.fixed.filter(f=>f.on)){const dt=dueDate(y,m,f.day);if(dt>t&&dt<=end)out.push({f,date:dt,amt:f.amt,name:f.name,ess:f.ess})}
+    if(d.prof.income>0){const dt=dueDate(y,m,d.prof.payday);if(dt>t&&dt<=end)out.push({inc:1,date:dt,amt:d.prof.income,name:'משכורת'})}}
+  return out.sort((a,b)=>a.date-b.date)}
 function stats(){const d=S.d,now=new Date(),ym=ymd(now).slice(0,7),dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),day=now.getDate(),left=dim-day+1;
-  const m=d.tx.filter(t=>t.date.startsWith(ym));let spent=0,inc=0,non=0;const by={};
-  for(const t of m){if(t.amt<0){const a=-t.amt;spent+=a;by[t.cat]=(by[t.cat]||0)+a;if(!d.ess.includes(t.cat))non+=a}else inc+=t.amt}
-  const rem=d.budget-spent;return{m,spent,inc,non,by,rem,dim,day,left,daily:rem/left,expected:d.budget*day/dim,proj:day?spent/day*dim:0}}
+  const m=d.tx.filter(t=>t.date.startsWith(ym));let spent=0,inc=0,non=0,fx=0;const by={};
+  for(const t of m){if(t.amt<0){const a=-t.amt;if(t.fixed){fx+=a;continue}spent+=a;by[t.cat]=(by[t.cat]||0)+a;if(!d.ess.includes(t.cat))non+=a}else inc+=t.amt}
+  const rem=d.budget-spent,daily=rem/left;
+  const pay=nextPayday(),toPay=Math.max(1,Math.round((pay-new Date().setHours(0,0,0,0))/864e5));
+  const dueBefore=upcoming(toPay).filter(x=>!x.inc&&x.date<pay).reduce((a,x)=>a+x.amt,0);
+  const fc=d.balance==null?null:d.balance-dueBefore-Math.max(0,Math.min(rem,Math.max(0,daily)*toPay));
+  return{m,spent,inc,non,fx,by,rem,dim,day,left,daily,expected:d.budget*day/dim,proj:day?spent/day*dim:0,fc,toPay,pay}}
 
 function alerts(s){const d=S.d,A=[];
-  if(d.budget<=0)A.push(['y','לא הוגדר תקציב חודשי. קבע אותו בהגדרות כדי לקבל התראות.']);
+  if(d.budget<=0)A.push(['y','לא הוגדר תקציב להוצאות שוטפות. עבור על השאלון או קבע אותו בהגדרות.']);
   else{
-    if(s.rem<0)A.push(['r',`חרגת מהתקציב החודשי ב-${fm(-s.rem)}. כדאי לעצור הוצאות לא הכרחיות עד סוף החודש.`]);
+    if(s.rem<0)A.push(['r',`חרגת מתקציב ההוצאות ב-${fm(-s.rem)}. כדאי לעצור הוצאות לא הכרחיות עד סוף החודש.`]);
     else if(s.spent/d.budget>=.8)A.push(['y',`ניצלת ${pc(s.spent/d.budget)} מהתקציב ונשארו עוד ${s.left} ימים בחודש.`]);
-    if(s.rem>=0&&s.spent>s.expected*1.1&&s.day>2)A.push(['y',`קצב ההוצאה מהיר מהתכנון: בקצב הזה תסיים את החודש עם הוצאות של ${fm(s.proj)} מתוך ${fm(d.budget)}.`]);
+    if(s.rem>=0&&s.spent>s.expected*1.1&&s.day>2)A.push(['y',`קצב ההוצאה מהיר מהתכנון: בקצב הזה תסיים את החודש עם ${fm(s.proj)} מתוך ${fm(d.budget)}.`]);
   }
-  if(s.spent>0&&s.non/s.spent>.35){const top=Object.entries(s.by).filter(([c])=>!d.ess.includes(c)).sort((a,b)=>b[1]-a[1])[0];A.push(['y',`${pc(s.non/s.spent)} מההוצאות החודש לא הכרחיות (${fm(s.non)}). הכי הרבה הלך על ${top?top[0]:''}.`])}
+  if(s.fc!=null&&s.fc<0)A.push(['r',`צפוי מינוס של ${fm(-s.fc)} בעו״ש לפני המשכורת, אם תמשיך לפי התקציב. כדאי להאט עכשיו.`]);
+  for(const u of upcoming(3))if(!u.inc&&!u.ess)A.push(['y',`${u.name} יחויב ${when(u.date)} (${fm(u.amt)}). עדיין צריך את זה? אם לא, זה הזמן לבטל.`]);
+  for(const [c,v] of Object.entries(s.by)){const p=d.plan[c];if(p>0&&v>p&&!d.ess.includes(c))A.push(['y',`עברת את מה שתכננת על ${c}: ${fm(v)} מתוך ${fm(p)}.`])}
   const wk=ymd(new Date(Date.now()-7*864e5));
-  for(const t of s.m)if(t.amt<0&&-t.amt>=d.big&&!d.ess.includes(t.cat)&&t.date>=wk)A.push(['y',`הוצאה גדולה לא הכרחית: ${t.desc||t.cat} – ${fm(-t.amt)}.`]);
-  const del=s.m.filter(t=>t.cat==='משלוחים'&&t.amt<0);if(del.length>=4)A.push(['y',`הזמנת משלוחים ${del.length} פעמים החודש, בסך ${fm(s.by['משלוחים'])}.`]);
-  if(d.balance!=null&&d.balance<0)A.push(['r',`חשבון העו״ש במינוס של ${fm(-d.balance)}. מינוס עולה ריבית, כדאי לסגור אותו קודם.`]);
+  for(const t of s.m)if(t.amt<0&&!t.fixed&&-t.amt>=d.big&&!d.ess.includes(t.cat)&&t.date>=wk)A.push(['y',`הוצאה גדולה לא הכרחית: ${t.desc||t.cat}, ${fm(-t.amt)}.`]);
+  if(d.balance!=null&&d.balance<0)A.push(['r',`העו״ש במינוס של ${fm(-d.balance)}. מינוס עולה ריבית, כדאי לסגור אותו קודם.`]);
   if(!A.length)A.push(['g','הכול בשליטה. אתה בקצב טוב החודש.']);return A}
+function when(dt){const t=new Date();t.setHours(0,0,0,0);const n=Math.round((dt-t)/864e5);return n===0?'היום':n===1?'מחר':`בעוד ${n} ימים`}
 
 function todo(s){const d=S.d,T=[],end=`${s.dim}/${new Date().getMonth()+1}`,today=ymd(new Date());
-  const spentToday=s.m.filter(t=>t.date===today&&t.amt<0).reduce((a,t)=>a-t.amt,0);
-  if(d.budget<=0)return[['קבע תקציב חודשי','בלי תקציב אין מול מה למדוד. אפשר לעשות את זה בהגדרות.','']];
+  const spentToday=s.m.filter(t=>t.date===today&&t.amt<0&&!t.fixed).reduce((a,t)=>a-t.amt,0);
+  if(d.budget<=0)return[['קבע תקציב חודשי','בלי תקציב אין מול מה למדוד. עבור על השאלון בהגדרות.','']];
   if(s.rem<0)T.push(['הקפא הוצאות לא הכרחיות עד '+end,`חרגת ב-${fm(-s.rem)}. רק סופר, חשבונות ותחבורה עד סוף החודש.`,'']);
   else T.push(['היום: עד '+fm(s.daily),spentToday?`הוצאת היום ${fm(spentToday)}, נשארו ${fm(Math.max(0,s.daily-spentToday))}.`:'כך תסיים את החודש בדיוק בתקציב.','']);
+  const nn=upcoming(10).filter(u=>!u.inc&&!u.ess);if(nn.length)T.push(['החלט על '+nn[0].name,`יחויב ${when(nn[0].date)}, ${fm(nn[0].amt)}. אם לא משתמשים, לבטל לפני.`,'חיסכון '+fm(nn[0].amt*12)+' בשנה']);
   if(d.balance!=null&&d.balance<0)T.push(['סגור את המינוס בעו״ש',`המינוס (${fm(-d.balance)}) עולה ריבית. זה הדבר הראשון לכסות.`,'']);
   const non=Object.entries(s.by).filter(([c])=>!d.ess.includes(c)).sort((a,b)=>b[1]-a[1]);
-  if(non[0]&&s.day>0){const[c,v]=non[0];const save=v/s.day*s.left*.5;if(save>=50)T.push(['קצץ בחצי את '+c,`עד עכשיו ${fm(v)} החודש. חצי מהקצב עד סוף החודש.`,'חיסכון ~'+fm(save)])}
-  const del=s.m.filter(t=>t.cat==='משלוחים'&&t.amt<0);if(del.length>=3&&non[0]?.[0]!=='משלוחים'){const avg=s.by['משלוחים']/del.length;T.push(['שבוע בלי משלוחים',`${del.length} הזמנות החודש, ממוצע ${fm(avg)} להזמנה.`,'חיסכון ~'+fm(avg*del.length/s.day*7)])}
-  const sub=s.m.filter(t=>t.cat==='מנויים'&&t.amt<0);if(sub.length)T.push(['עבור על המנויים',`${sub.length} מנויים בסך ${fm(s.by['מנויים'])} בחודש. בטל את מה שלא השתמשת בו.`,'']);
-  const left=d.budget-s.proj;if(s.rem>0&&left>200&&s.day>=7)T.push(['העבר לחיסכון',`בקצב הנוכחי יישארו לך כ-${fm(left)} בסוף החודש.`,'מומלץ '+fm(Math.round(left*.5/50)*50)]);
+  if(non[0]&&s.day>0){const[c,v]=non[0];const sv=v/s.day*s.left*.5;if(sv>=50)T.push(['קצץ בחצי את '+c,`עד עכשיו ${fm(v)} החודש.`,'חיסכון ~'+fm(sv)])}
+  const lf=d.budget-s.proj;if(s.rem>0&&lf>200&&s.day>=7)T.push(['העבר לחיסכון',`בקצב הנוכחי יישארו לך כ-${fm(lf)} בסוף החודש.`,'מומלץ '+fm(Math.round(lf*.5/50)*50)]);
   return T.slice(0,4)}
+
+/* ---------- home ---------- */
 function render(){const d=S.d,s=stats();
-  const used=d.budget>0?Math.min(1,s.spent/d.budget):0,L=2*Math.PI*92,left=1-used;
-  const col=used<.6?'var(--ok)':used<.85?'var(--warn)':'var(--bad)';
-  $('#ringArc').style.stroke=col;$('#ringArc').setAttribute('stroke-dasharray',`${(s.rem>0?left:0)*L} ${L}`);
-  $('#ringVal').textContent=fm(s.rem);$('#ringVal').style.color=s.rem<0?'var(--bad)':'';
-  $('#ringSub').textContent=d.budget>0?`מתוך ${fm(d.budget)}`:'לא הוגדר תקציב';
+  const g=$('#mainGauge');if(!g.firstChild)g.innerHTML=gaugeSVG(84,12,40);
+  const used=d.budget>0?s.spent/d.budget:0;setArc(g,s.rem>0?1-Math.min(1,used):0,tone(used,.6,.85));
+  countUp($('#ringVal'),s.rem);$('#ringVal').style.color=s.rem<0?'var(--bad)':'';
+  $('#ringSub').textContent=d.budget>0?`מתוך ${fm(d.budget)}, ${s.left} ימים`:'לא הוגדר תקציב';
+  countUp($('#cDay'),Math.max(0,s.daily));
+  if(d.balance==null)$('#cBal').textContent='—';else countUp($('#cBal'),d.balance);$('#cBal').className=d.balance<0?'bd':'';
+  if(s.fc==null)$('#cFc').textContent='—';else countUp($('#cFc'),s.fc);$('#cFc').className=s.fc<0?'bd':s.fc<500?'wr':'';
   $('#sampleNote').classList.toggle('hide',!d.tx.some(t=>t.demo));
-  const norm=d.budget/s.dim||1,cl=(v,g,y)=>v>=g?'var(--ok)':v>=y?'var(--warn)':'var(--bad)',inv=(v,g,y)=>v<=g?'var(--ok)':v<=y?'var(--warn)':'var(--bad)';
-  const k=[[fm(Math.max(0,s.daily)),'מותר להוציא היום ובכל יום עד סוף החודש',Math.max(0,s.daily)/norm/1.5,cl(s.daily/norm,.8,.4)],[d.balance==null?'—':fm(d.balance),'יתרת עו״ש'+(d.balance==null?' (קבע בהגדרות)':''),d.balance==null?0:(d.balance)/(d.budget||1),d.balance<0?'var(--bad)':'var(--pri)'],[fm(s.spent),`הוצאת החודש (${s.left} ימים נשארו)`,d.budget?s.spent/d.budget:0,inv(d.budget?s.spent/d.budget:0,.6,.85)],[fm(s.non),'מזה לא הכרחי',s.spent?s.non/s.spent:0,inv(s.spent?s.non/s.spent:0,.2,.35)]];
-  $('#kpis').innerHTML=k.map(([b,t,r,c])=>`<div class="kpi"><b>${esc(b)}</b><span>${esc(t)}</span><div class="pill"><i style="width:${Math.round(Math.min(1,Math.max(0,r))*100)}%;background:${c}"></i></div></div>`).join('');
+  const up=upcoming(14);
+  $('#upcoming').innerHTML=up.length?up.slice(0,6).map(u=>`<div class="ev ${u.inc?'inc':u.ess?'':'nn'}"><div class="d"><b>${u.date.getDate()}</b><small>${DAYS[u.date.getDay()]}</small></div><div><div class="n">${esc(u.name)}</div><div class="s">${when(u.date)}${u.inc?'':u.ess?' <span class="tag e">הכרחי</span>':' <span class="tag">לא הכרחי</span>'}</div></div><div class="a">${u.inc?'+':''}${fm(u.amt)}</div></div>`).join(''):'<p class="mute">אין חיובים קבועים בשבועיים הקרובים.</p>';
   $('#alerts').innerHTML=alerts(s).map(([c,t])=>`<div class="al ${c}">${esc(t)}</div>`).join('');
   $('#todo').innerHTML=todo(s).map(([b,t,e])=>`<li><div><b>${esc(b)}</b><span>${esc(t)}</span></div>${e?`<em>${esc(e)}</em>`:''}</li>`).join('');
-  const cats=Object.entries(s.by).sort((a,b)=>b[1]-a[1]),mx=cats[0]?.[1]||1;
-  $('#cats').innerHTML=cats.length?cats.map(([c,v])=>`<div class="bar"><span>${esc(c)}</span><div class="pill"><i class="${d.ess.includes(c)?'':'n'}" style="width:${Math.max(4,v/mx*100)}%"></i></div><em>${fm(v)}</em></div>`).join(''):'<p class="mute">אין הוצאות החודש.</p>';
-  const list=[...d.tx].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,40);
+  // small gauges: savings goal and fixed share of income
+  const goal=d.save.goalAmt>0?d.save.goalAmt:cushion(),gp=goal?d.save.saved/goal:0,fxp=d.prof.income?fixedTotal(d)/d.prof.income:0;
+  $('#minis').innerHTML=`<div class="mg"><svg viewBox="0 0 200 170" id="gGoal">${gaugeSVG(70,14,0)}</svg><b>${pc(Math.min(1,gp))}</b><span>${esc(d.save.goalName||'כרית ביטחון')}: ${fm(d.save.saved)} מתוך ${fm(goal)}</span></div><div class="mg"><svg viewBox="0 0 200 170" id="gFix">${gaugeSVG(70,14,0)}</svg><b>${pc(fxp)}</b><span>מההכנסה הולך לחיובים קבועים (${fm(fixedTotal(d))})</span></div>`;
+  setArc($('#gGoal'),gp,'var(--acc)');setArc($('#gFix'),fxp,tone(fxp,.5,.65));
+  const rows=[...new Set([...Object.keys(d.plan).filter(c=>d.plan[c]>0),...Object.keys(s.by)])].map(c=>[c,s.by[c]||0,d.plan[c]||0]).sort((a,b)=>b[1]-a[1]);
+  $('#cats').innerHTML=rows.length?rows.map(([c,v,p])=>{const r=p?v/p:1;return`<div class="bar"><span>${esc(c)}</span><div class="pill"><i data-w="${Math.min(100,Math.max(3,r*100))}" style="background:${p?tone(r,.75,1):'var(--warn)'}"></i></div><em>${fm(v)}${p?` / ${fm(p)}`:''}</em></div>`}).join(''):'<p class="mute">אין הוצאות החודש.</p>';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#cats .pill i').forEach(i=>i.style.width=i.dataset.w+'%')));
+  const list=[...d.tx].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30);
   $('#empty').classList.toggle('hide',d.tx.length>0);
-  $('#txs').innerHTML=list.map(t=>`<div class="tx"><div>${esc(t.desc||t.cat)}</div><div class="amt ${t.amt>0?'p':''}">${t.amt>0?'+':''}${fm(t.amt)}</div><div class="meta"><span class="mute">${esc(t.date.split('-').reverse().join('/'))}</span>${t.amt<0?`<select data-id="${esc(t.id)}" aria-label="קטגוריה">${catOpts(t.cat)}</select>`:'<span class="mute">הכנסה</span>'}<button class="ghost" data-del="${esc(t.id)}">מחק</button></div></div>`).join('')}
-
+  $('#txs').innerHTML=list.map(t=>`<div class="tx"><div>${esc(t.desc||t.cat)}${t.fixed?' <span class="tag e">קבוע</span>':''}</div><div class="amt ${t.amt>0?'p':''}">${t.amt>0?'+':''}${fm(t.amt)}</div><div class="meta"><span class="mute">${esc(t.date.split('-').reverse().join('/'))}</span>${t.amt<0&&!t.fixed?`<select data-id="${esc(t.id)}" aria-label="קטגוריה">${catOpts(t.cat)}</select>`:''}<button class="ghost" data-del="${esc(t.id)}">מחק</button></div></div>`).join('')}
+const cushion=()=>Math.round((fixedTotal(S.d)+S.d.budget)*3/100)*100;
 $('#txs').addEventListener('change',e=>{const t=S.d.tx.find(x=>x.id===e.target.dataset.id);if(t){t.cat=e.target.value;save();render()}});
-$('#txs').addEventListener('click',e=>{const id=e.target.dataset?.del;if(!id)return;const t=S.d.tx.find(x=>x.id===id);ask(`למחוק את "${t.desc||t.cat}"?`,()=>{if(t.manual&&S.d.balance!=null)S.d.balance-=t.amt;S.d.tx=S.d.tx.filter(x=>x.id!==id);save();render()})});
+$('#txs').addEventListener('click',e=>{const id=e.target.dataset?.del;if(!id)return;const t=S.d.tx.find(x=>x.id===id);ask(`למחוק את "${t.desc||t.cat}"?`,()=>{if((t.manual||t.auto)&&S.d.balance!=null)S.d.balance-=t.amt;S.d.tx=S.d.tx.filter(x=>x.id!==id);save();render()},'מחק')});
+
+/* ---------- bills ---------- */
+function renderBills(){const d=S.d,tot=fixedTotal(d),nn=d.fixed.filter(f=>f.on&&!f.ess).reduce((a,f)=>a+f.amt,0);
+  $('#billSum').textContent=d.fixed.length?`סך הכול ${fm(tot)} בחודש. מזה ${fm(nn)} לא הכרחי, כלומר ${fm(nn*12)} בשנה.`:'עוד אין חיובים קבועים. הוסף אותם למטה, או עבור על השאלון.';
+  $('#bills').innerHTML=[...d.fixed].sort((a,b)=>a.day-b.day).map(f=>`<div class="bill ${f.on?'':'off'}"><div><b>${esc(f.name)}</b> <span class="mute">כל ${f.day} בחודש</span></div><b>${fm(f.amt)}</b>
+    <div class="b2"><button class="ghost" data-ess="${f.id}">${f.ess?'<span class="tag e">הכרחי</span>':'<span class="tag">לא הכרחי</span>'}</button><button class="ghost" data-on="${f.id}">${f.on?'השהה / בוטל':'הפעל שוב'}</button><input type="number" inputmode="decimal" min="0" data-amt="${f.id}" value="${f.amt}" aria-label="סכום" style="width:7.5em;min-height:34px;padding:4px 10px"><button class="ghost" data-delb="${f.id}">מחק</button></div></div>`).join('')}
+$('#bills').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=S.d,id=b.dataset.ess||b.dataset.on||b.dataset.delb,f=d.fixed.find(x=>x.id===id);if(!f)return;
+  if(b.dataset.ess)f.ess=!f.ess;else if(b.dataset.on){f.on=!f.on;if(!f.on)toast(`${f.name} סומן כמבוטל. חיסכון של ${fm(f.amt*12)} בשנה`)}
+  else if(b.dataset.delb){ask(`למחוק את ${f.name}?`,()=>{d.fixed=d.fixed.filter(x=>x!==f);save();renderBills()},'מחק');return}
+  save();renderBills()});
+$('#bills').addEventListener('change',e=>{const id=e.target.dataset?.amt;if(!id)return;const f=S.d.fixed.find(x=>x.id===id);const v=+e.target.value;if(f&&v>0){f.amt=v;save();renderBills();toast('הסכום עודכן')}});
+$('#billForm').addEventListener('submit',e=>{e.preventDefault();const name=$('#bName').value.trim(),amt=+$('#bAmt').value,day=Math.min(31,Math.max(1,+$('#bDay').value||1));if(!name||!(amt>0))return toast('צריך שם וסכום');
+  S.d.fixed.push({id:uid(),name,amt,day,cat:guess(name)==='אחר'?'דיור וחשבונות':guess(name),ess:$('#bEss').checked,on:true});if(!S.d.prof.startAt)S.d.prof.startAt=ymd(new Date());save();$('#billForm').reset();$('#bDay').value=1;toast('נוסף');renderBills()});
+
+/* calendar file: every charge as a monthly event with an alarm before it */
+function ics(){const d=S.d,pad=n=>String(n).padStart(2,'0'),dt=x=>`${x.getFullYear()}${pad(x.getMonth()+1)}${pad(x.getDate())}`,stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  const t=new Date();t.setHours(0,0,0,0);const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Kupa//HE','CALSCALE:GREGORIAN','X-WR-CALNAME:קופה – חיובים'];
+  const url=location.origin+location.pathname;
+  for(const f of d.fixed.filter(f=>f.on)){let first=dueDate(t.getFullYear(),t.getMonth(),f.day);if(first<t)first=dueDate(t.getFullYear(),t.getMonth()+1,f.day);
+    L.push('BEGIN:VEVENT',`UID:kupa-${f.id}@kupa`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${dt(first)}`,`RRULE:FREQ=MONTHLY;BYMONTHDAY=${Math.min(f.day,28)}`,
+      `SUMMARY:${f.ess?'חיוב':'חיוב לא הכרחי'}: ${f.name} ${Math.round(f.amt)} ₪`,`DESCRIPTION:${f.ess?'חיוב קבוע.':'עדיין צריך את זה? אם לא, בטל לפני החיוב.'} ${url}?g=check`,
+      'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${f.ess?'מחר יורד':'בעוד יומיים יורד'}: ${f.name} ${Math.round(f.amt)} ₪`,`TRIGGER:${f.ess?'-PT12H':'-PT36H'}`,'END:VALARM','END:VEVENT')}
+  let sun=new Date(t);sun.setDate(t.getDate()+((7-t.getDay())%7||7));
+  L.push('BEGIN:VEVENT','UID:kupa-weekly@kupa',`DTSTAMP:${stamp}`,`DTSTART;TZID=Asia/Jerusalem:${dt(sun)}T200000`,'DURATION:PT10M','RRULE:FREQ=WEEKLY','SUMMARY:קופה: בדיקה שבועית של 2 דקות',`DESCRIPTION:${url}`,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:בדיקה שבועית בקופה','TRIGGER:-PT0M','END:VALARM','END:VEVENT','END:VCALENDAR');
+  return L.join('\r\n')}
+$('#icsBtn').onclick=()=>{if(!S.d.fixed.some(f=>f.on))return toast('קודם הוסף חיובים קבועים');const blob=new Blob([ics()],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kupa-charges.ics';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
+  $('#notifMsg').textContent='באייפון ייפתח חלון "הוסף הכול" ליומן. אם ביטלת או שינית חיוב, אפשר לייצא שוב.'};
+$('#notifBtn').onclick=async()=>{if(!('Notification' in window))return $('#notifMsg').textContent='כדי לקבל התראות באייפון, צריך קודם להוסיף את קופה למסך הבית (שיתוף ← הוסף למסך הבית) ולפתוח אותה משם.';
+  const p=await Notification.requestPermission();$('#notifMsg').textContent=p==='granted'?'מעולה. בכל פעם שתפתח את קופה, תקבל התראה על חיוב לא הכרחי שמתקרב.':'ההתראות חסומות. אפשר להפעיל אותן בהגדרות הטלפון.';if(p==='granted')notifyUpcoming()};
+async function notifyUpcoming(){try{if(!('Notification' in window)||Notification.permission!=='granted')return;const reg=await navigator.serviceWorker?.ready;if(!reg)return;
+  for(const u of upcoming(2))if(!u.inc&&!u.ess){const k='kupa.n.'+u.f.id+ymd(u.date);if(LS.get(k))continue;LS.set(k,'1');reg.showNotification('קופה',{body:`${u.name} יחויב ${when(u.date)}. עדיין צריך?`,tag:k,icon:'icon-192.png'})}}catch(e){}}
 
 /* ---------- add ---------- */
 $('#addForm').addEventListener('submit',e=>{e.preventDefault();const a=+$('#aAmt').value;if(!(a>0))return toast('הזן סכום');const out=$('#aType').value==='out',desc=$('#aDesc').value.trim();let cat=$('#aCat').value;if(cat==='auto')cat=guess(desc);
   const t={id:uid(),date:$('#aDate').value||ymd(new Date()),desc,amt:out?-a:a,cat:out?cat:'הכנסה',manual:1};S.d.tx.push(t);if(S.d.balance!=null)S.d.balance+=t.amt;save();
   $('#addForm').reset();$('#aDate').value=ymd(new Date());toast(out?`נשמר: ${fm(a)} ב${cat}`:'ההכנסה נשמרה');tab('home')});
 
-/* ---------- check ---------- */
-$('#chkForm').addEventListener('submit',e=>{e.preventDefault();const a=+$('#cAmt').value,cat=$('#cCat').value;if(!(a>0))return;const s=stats(),d=S.d,ess=d.ess.includes(cat),after=s.rem-a,da=after/s.left,norm=d.budget/s.dim;let v;
-  if(d.budget<=0)v=['y','קודם קבע תקציב','בלי תקציב חודשי אין לי מול מה לבדוק. אפשר לקבוע אותו בהגדרות.'];
+/* ---------- before buying, and the guard that opens with a shopping app ---------- */
+function openGuard(g){tab('check');const d=S.d,s=stats(),cat=CATS.includes(g)?g:null;if(cat)$('#cCat').value=cat;
+  const plan=cat?d.plan[cat]||0:0,spentC=cat?s.by[cat]||0:0,leftC=plan-spentC,times=cat?s.m.filter(t=>t.cat===cat&&t.amt<0).length:0;
+  const avg=times?spentC/times:60,p=cat&&plan?Math.max(0,leftC)/plan:Math.max(0,s.rem)/(d.budget||1);
+  $('#guardCard').innerHTML=`<div class="card" style="text-align:center"><h2>${cat?'רגע לפני '+esc(cat):'רגע לפני שקונים'}</h2>
+    <svg viewBox="0 0 200 170" id="gGuard" style="width:min(60vw,220px)">${gaugeSVG(72,14,30)}</svg>
+    <div style="margin-top:-24px"><b style="font-size:30px" id="gLeft"></b><div class="mute">${cat&&plan?'נשאר החודש ל'+esc(cat):'נשאר להוצאות החודש'}</div></div>
+    <p>${cat&&times?`כבר ${times} פעמים החודש, ${fm(spentC)} בסך הכול. ממוצע ${fm(avg)} לפעם.`:''} היום מותר עוד <b>${fm(Math.max(0,s.daily))}</b>.</p>
+    <div class="grid2"><button class="acc" id="gSkip">ויתרתי, שומר את הכסף</button><button class="ghost" id="gBuy">בכל זאת, נבדוק סכום</button></div>
+    <p class="mute">ויתרת עד היום ${d.guard.times} פעמים, וחסכת בערך ${fm(d.guard.saved)}.</p></div>`;
+  countUp($('#gLeft'),cat&&plan?leftC:s.rem);setArc($('#gGuard'),p,tone(1-p,.6,.85));
+  $('#gSkip').onclick=()=>{d.guard.saved+=Math.round(avg);d.guard.times++;save();toast(`כל הכבוד! עוד ${fm(avg)} נשארו אצלך`);$('#guardCard').innerHTML='';tab('home')};
+  $('#gBuy').onclick=()=>{$('#cAmt').focus()}}
+$('#chkForm').addEventListener('submit',e=>{e.preventDefault();const a=+$('#cAmt').value,cat=$('#cCat').value;if(!(a>0))return;const s=stats(),d=S.d,ess=d.ess.includes(cat),after=s.rem-a,da=after/s.left,norm=d.budget/s.dim,plan=d.plan[cat]||0,catAfter=plan-(s.by[cat]||0)-a;let v;
+  if(d.budget<=0)v=['y','קודם קבע תקציב','בלי תקציב חודשי אין לי מול מה לבדוק. עבור על השאלון בהגדרות.'];
   else if(after<0)v=['r','לא כדאי עכשיו',`הקנייה תחרוג מהתקציב ב-${fm(-after)}.`+(ess?' אם זה באמת הכרחי, קצץ בקטגוריות הלא הכרחיות עד סוף החודש.':' כדאי לדחות לחודש הבא.')];
+  else if(s.fc!=null&&s.fc-a<0)v=['r','זה יכניס אותך למינוס',`לפי מה שצפוי עד המשכורת, העו״ש יגיע ל-${fm(s.fc-a)}.`];
+  else if(!ess&&plan>0&&catAfter<0)v=['y','מעבר למה שתכננת',`על ${cat} תכננת ${fm(plan)} החודש, ואחרי הקנייה תעבור ב-${fm(-catAfter)}.`];
   else if(!ess&&a>s.rem*.25)v=['y','חכה 48 שעות',`זו הוצאה לא הכרחית שלוקחת ${pc(a/s.rem)} ממה שנשאר לך החודש. אם תרצה אותה גם בעוד יומיים, אחריה יישארו ${fm(da)} ליום.`];
-  else if(d.balance!=null&&d.balance-a<0)v=['y','זה יכניס את העו״ש למינוס',`בתקציב זה מסתדר, אבל יתרת העו״ש תרד ל-${fm(d.balance-a)}.`];
   else if(da<norm*.5)v=['y','אפשר, אבל בזהירות',`אחרי הקנייה יישארו ${fm(da)} ליום, פחות מחצי מהקצב הרגיל שלך (${fm(norm)}).`];
   else v=['g','זה בתקציב',`אחרי הקנייה יישארו ${fm(after)} החודש, בערך ${fm(da)} ליום.`];
-  $('#verdict').innerHTML=`<div class="verdict ${v[0]}"><h3>${esc(v[1])}</h3><p>${esc(v[2])}</p><button type="button" class="ghost" id="cLog">קניתי – רשום כהוצאה</button></div>`;
-  $('#cLog').onclick=()=>{const t={id:uid(),date:ymd(new Date()),desc:$('#cDesc').value.trim(),amt:-a,cat,manual:1};S.d.tx.push(t);if(S.d.balance!=null)S.d.balance-=a;save();$('#chkForm').reset();$('#verdict').innerHTML='';toast('נרשם');tab('home')}});
+  $('#verdict').innerHTML=`<div class="verdict ${v[0]} tabin"><h3>${esc(v[1])}</h3><p>${esc(v[2])}</p><div class="row"><button type="button" class="ghost" id="cLog">קניתי, רשום כהוצאה</button>${v[0]!=='g'?'<button type="button" class="acc" id="cSkip">ויתרתי</button>':''}</div></div>`;
+  $('#cLog').onclick=()=>{const t={id:uid(),date:ymd(new Date()),desc:$('#cDesc').value.trim(),amt:-a,cat,manual:1};S.d.tx.push(t);if(S.d.balance!=null)S.d.balance-=a;save();$('#chkForm').reset();$('#verdict').innerHTML='';toast('נרשם');tab('home')};
+  const sk=$('#cSkip');if(sk)sk.onclick=()=>{d.guard.saved+=a;d.guard.times++;save();$('#chkForm').reset();$('#verdict').innerHTML='';toast(`יפה! ${fm(a)} נשארו אצלך`);tab('home')}});
+
+/* ---------- path, investing, tracking ---------- */
+function renderPath(){const d=S.d,s=stats(),cu=cushion(),goals=d.prof.goals;
+  const st=[];const minus=d.balance!=null&&d.balance<0;
+  st.push([minus?'now':'done','לצאת מהמינוס',minus?`עוד ${fm(-d.balance)} עד אפס. כל שקל פנוי הולך לכאן קודם, כי ריבית על מינוס יקרה יותר מכל חיסכון.`:'העו״ש לא במינוס. מצוין.']);
+  st.push([d.budget>0&&s.rem>=0?'done':minus?'':'now','לחיות לפי התקציב',d.budget>0?`תקציב של ${fm(d.budget)} להוצאות שוטפות, ו-${fm(fixedTotal(d))} לחיובים קבועים.`:'קבע תקציב בשאלון.']);
+  const cDone=d.save.saved>=cu&&cu>0;st.push([cDone?'done':(!minus&&d.budget>0)?'now':'','כרית ביטחון',`3 חודשי הוצאות: ${fm(cu)}. חסכת ${fm(d.save.saved)}${cu?` (${pc(Math.min(1,d.save.saved/cu))})`:''}. כסף נזיל שזמין ביום שצריך, למשל בפיקדון או בקרן כספית.`]);
+  if(d.save.goalName)st.push([d.save.saved>=cu+d.save.goalAmt?'done':cDone?'now':'',`המטרה: ${d.save.goalName}`,`${fm(d.save.goalAmt)}${d.save.goalDate?` עד ${d.save.goalDate.split('-').reverse().join('/')}`:''}. ${monthsTo()}`]);
+  st.push([cDone&&(goals.includes('invest')||d.save.invest==='invest')?'now':'','השקעה לטווח ארוך',`אחרי שיש כרית, הכסף שלא תצטרך בשנים הקרובות יכול לעבוד בשבילך לאורך זמן, למשל בקופת גמל להשקעה או בקרן מחקה מדד עם דמי ניהול נמוכים. כדאי להתייעץ עם יועץ מורשה לפני שבוחרים.`]);
+  $('#steps').innerHTML=st.map(([c,b,t],i)=>`<li class="${c}"><i>${c==='done'?'✓':i+1}</i><b>${esc(b)}</b><span>${esc(t)}</span></li>`).join('');
+  $('#pSaved').value=d.save.saved||'';$('#pMonthly').value=d.save.monthly||'';proj();history_()}
+function monthsTo(){const d=S.d,need=d.save.goalAmt-Math.max(0,d.save.saved-cushion());if(need<=0)return 'הכסף כבר שם.';if(!(d.save.monthly>0))return 'קבע חיסכון חודשי כדי לדעת מתי תגיע.';const n=Math.ceil(need/d.save.monthly);return `בחיסכון של ${fm(d.save.monthly)} בחודש תגיע לשם בעוד ${n} חודשים.`}
+function proj(){const pm=+$('#pMonthly').value||0,start=+$('#pSaved').value||0,yrs=Math.min(40,Math.max(1,+$('#pYears').value||10)),r=(+$('#pRet').value||0)/100/12;
+  const pts=[];let v=start,dep=start;for(let m=0;m<=yrs*12;m++){if(m%12===0)pts.push([m/12,v,dep]);v=v*(1+r)+pm;dep+=pm}
+  const mx=Math.max(1,...pts.map(p=>p[1])),W=320,H=150,x=i=>10+i/yrs*(W-20),y=v=>H-10-v/mx*(H-30);
+  const line=k=>pts.map((p,i)=>`${i?'L':'M'}${x(p[0]).toFixed(1)},${y(p[k]).toFixed(1)}`).join(''),area=k=>line(k)+`L${x(yrs)},${H-10}L${x(0)},${H-10}Z`;
+  const fin=pts[pts.length-1];
+  $('#proj').innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="צמיחת החיסכון"><path d="${area(1)}" fill="var(--acc)" fill-opacity=".18"/><path d="${area(2)}" fill="var(--mute)" fill-opacity=".14"/><path d="${line(1)}" fill="none" stroke="var(--acc)" stroke-width="2.5"/><path d="${line(2)}" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="4 4"/></svg>
+    <div class="grid2" style="margin-top:8px"><div class="chip"><b class="ok">${fm(fin[1])}</b><span>אחרי ${yrs} שנים</span></div><div class="chip"><b>${fm(fin[2])}</b><span>מתוך זה הפקדת</span></div></div>`}
+['pYears','pRet'].forEach(id=>$('#'+id).addEventListener('input',proj));
+['pSaved','pMonthly'].forEach(id=>$('#'+id).addEventListener('change',()=>{S.d.save.saved=+$('#pSaved').value||0;S.d.save.monthly=+$('#pMonthly').value||0;save();renderPath()}));
+function history_(){const d=S.d,now=new Date(),rows=[];for(let k=5;k>=0;k--){const dt=new Date(now.getFullYear(),now.getMonth()-k,1),ym=ymd(dt).slice(0,7);const sp=d.tx.filter(t=>t.date.startsWith(ym)&&t.amt<0&&!t.fixed).reduce((a,t)=>a-t.amt,0);rows.push([dt.toLocaleDateString('he-IL',{month:'short'}),sp])}
+  const mx=Math.max(d.budget||1,...rows.map(r=>r[1]));
+  $('#history').innerHTML=rows.map(([m,v])=>`<div class="bar"><span>${m}</span><div class="pill"><i data-w="${Math.max(2,v/mx*100)}" style="background:${d.budget?tone(v/d.budget,.9,1):'var(--acc)'}"></i></div><em>${fm(v)}</em></div>`).join('')+(d.budget?`<p class="mute">התקציב: ${fm(d.budget)} בחודש.</p>`:'');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#history .pill i').forEach(i=>i.style.width=i.dataset.w+'%')))}
+
+/* ---------- the questionnaire ---------- */
+let W=null;
+function openWiz(){const d=S.d;W={i:0,dir:1,goals:[...d.prof.goals],income:d.prof.income||'',payday:d.prof.payday||10,balance:d.balance??'',
+  fixed:PRESETS.map(([n,c,day,e])=>{const f=d.fixed.find(x=>x.name===n);return{name:n,cat:c,day:f?f.day:day,ess:f?f.ess:!!e,amt:f?f.amt:'',on:!!f}}).concat(d.fixed.filter(x=>!PRESETS.some(p=>p[0]===x.name)).map(f=>({...f,on:true}))),
+  plan:Object.fromEntries(VAR.map(([c,v])=>[c,d.plan[c]??v])),monthly:d.save.monthly||'',goalName:d.save.goalName,goalAmt:d.save.goalAmt||'',goalDate:d.save.goalDate,invest:d.save.invest,saved:d.save.saved||''};
+  $('#wiz').classList.remove('hide');wizRender()}
+const WSTEPS=[
+ ()=>`<h1>בוא נכיר, ${esc(S.name)}</h1><p>כמה שאלות קצרות, ואחריהן קופה תדע כמה מותר לך להוציא כל יום, מה יורד מהחשבון ומתי, ואיך מגיעים למה שחשוב לך.</p><p class="mute">לוקח בערך שתי דקות. הכול נשמר מוצפן רק אצלך, ואפשר לשנות כל תשובה אחר כך.</p>`,
+ ()=>`<h1>מה הכי חשוב לך עכשיו?</h1><p class="mute">אפשר לבחור כמה.</p><div class="choices">${GOALS.map(([k,t])=>`<label class="choice"><input type="checkbox" name="wg" value="${k}"${W.goals.includes(k)?' checked':''}>${t}</label>`).join('')}</div>`,
+ ()=>`<h1>כמה נכנס לך בחודש?</h1><label for="wInc">הכנסה חודשית נטו (₪)</label><input id="wInc" type="number" inputmode="decimal" min="0" value="${esc(W.income)}" placeholder="למשל 12000"><label for="wPay">באיזה יום בחודש נכנסת המשכורת?</label><input id="wPay" type="number" inputmode="numeric" min="1" max="31" value="${esc(W.payday)}"><p class="mute">אם ההכנסה משתנה, רשום הערכה זהירה.</p>`,
+ ()=>`<h1>כמה יש לך עכשיו בעו״ש?</h1><label for="wBal">היתרה שמופיעה באפליקציה של הבנק (₪, אפשר עם מינוס)</label><input id="wBal" type="number" inputmode="decimal" step="0.01" value="${esc(W.balance)}" placeholder="למשל 3200 או -1500"><p class="mute">מכאן והלאה קופה תעדכן את היתרה לבד לפי ההוצאות שתרשום, החיובים הקבועים והמשכורת. מדי פעם כדאי להשוות לבנק ולתקן בהגדרות.</p>`,
+ ()=>`<h1>מה יורד לך כל חודש?</h1><p class="mute">סמן את מה שיש לך, ורשום סכום ויום חיוב. מנויים מסומנים כלא הכרחיים, כדי שקופה תזכיר לך לפני שהם יורדים.</p><div>${W.fixed.map((f,i)=>`<div class="frow"><input type="checkbox" class="sw" data-fi="${i}"${f.on?' checked':''} aria-label="${esc(f.name)}"><span class="nm">${esc(f.name)}</span><input type="number" inputmode="decimal" min="0" placeholder="₪" data-fa="${i}" value="${esc(f.amt)}" aria-label="סכום"><input type="number" inputmode="numeric" min="1" max="31" data-fd="${i}" value="${esc(f.day)}" aria-label="יום בחודש"></div>`).join('')}</div>
+   <div class="row" style="margin-top:10px"><input id="wNewF" placeholder="חיוב אחר" style="flex:1"><button type="button" class="ghost" id="wAddF">הוסף</button></div><div class="sumbox" id="wFixSum"></div>`,
+ ()=>`<h1>על מה אתה הולך להוציא?</h1><p class="mute">כמה בערך בחודש לכל דבר, מעבר לחיובים הקבועים. זה התקציב השוטף שלך.</p>${VAR.map(([c])=>`<div class="vrow"><span>${c}</span><input type="number" inputmode="decimal" min="0" data-vp="${esc(c)}" value="${esc(W.plan[c])}"></div>`).join('')}<div class="sumbox" id="wVarSum"></div>`,
+ ()=>{const free=freeMoney();return`<h1>חיסכון והשקעה</h1><div class="sumbox">אחרי חיובים קבועים והוצאות נשארים לך בערך ${fm(free)} בחודש.</div>
+   <label for="wMon">כמה להעביר לחיסכון כל חודש (₪)</label><input id="wMon" type="number" inputmode="decimal" min="0" value="${esc(W.monthly===''?Math.max(0,Math.round(free*.8/50)*50):W.monthly)}">
+   <label for="wSaved">כמה כבר חסכת עד היום (₪)</label><input id="wSaved" type="number" inputmode="decimal" min="0" value="${esc(W.saved)}">
+   <label for="wGN">יש מטרה? (לא חובה)</label><input id="wGN" maxlength="40" placeholder="למשל: טיול ליפן, רכב, הון עצמי לדירה" value="${esc(W.goalName)}">
+   <div class="grid2"><div><label for="wGA">כמה צריך (₪)</label><input id="wGA" type="number" inputmode="decimal" min="0" value="${esc(W.goalAmt)}"></div><div><label for="wGD">עד מתי</label><input id="wGD" type="date" value="${esc(W.goalDate)}"></div></div>
+   <label>מה מתאים לך עם הכסף שנחסך?</label><div class="choices">${[['cushion','קודם כרית ביטחון (3 חודשי הוצאות)'],['goal','לחסוך למטרה שלי'],['invest','להשקיע לטווח ארוך'],['unsure','עוד לא יודע, תעזרו לי']].map(([k,t])=>`<label class="choice"><input type="radio" name="wi" value="${k}"${W.invest===k?' checked':''}>${t}</label>`).join('')}</div>`},
+ ()=>{const fx=wFix(),vr=wVar(),mon=+W.monthly||0,inc=+W.income||0,rest=inc-fx-vr-mon;return`<h1>התוכנית שלך</h1>
+   <svg viewBox="0 0 200 200" style="width:min(64vw,240px);display:block;margin:6px auto" id="wDonut"></svg>
+   <div class="tl">${[['חיובים קבועים',fx,'var(--mute)'],['הוצאות שוטפות',vr,'var(--acc)'],['חיסכון',mon,'var(--acc2)'],['נשאר פנוי',rest,rest<0?'var(--bad)':'var(--warn)']].map(([t,v,c])=>`<div class="ev"><div class="d" style="background:${c};box-shadow:none"></div><div class="n">${t}</div><div class="a">${fm(v)}</div></div>`).join('')}</div>
+   ${rest<0?`<div class="sumbox bd">התוכנית יוצאת במינוס של ${fm(-rest)} בחודש. כדאי להוריד בהוצאות השוטפות או בחיסכון. אפשר לחזור אחורה ולתקן.</div>`:`<div class="sumbox">מותר לך להוציא בערך <b>${fm(vr/30)}</b> ביום. קופה תעקוב, תזכיר לפני כל חיוב לא הכרחי ותעצור אותך לפני קנייה מיותרת.</div>`}`}
+];
+function freeMoney(){return(+W.income||0)-wFix()-wVar()}
+const wFix=()=>W.fixed.filter(f=>f.on&&+f.amt>0).reduce((a,f)=>a+ +f.amt,0),wVar=()=>Object.values(W.plan).reduce((a,v)=>a+(+v||0),0);
+function wizCollect(){const i=W.i;
+  if(i===1)W.goals=$$('[name=wg]:checked').map(x=>x.value);
+  if(i===2){W.income=$('#wInc').value;W.payday=Math.min(31,Math.max(1,+$('#wPay').value||1))}
+  if(i===3)W.balance=$('#wBal').value;
+  if(i===4)W.fixed.forEach((f,k)=>{f.on=$(`[data-fi="${k}"]`).checked;f.amt=$(`[data-fa="${k}"]`).value;f.day=Math.min(31,Math.max(1,+$(`[data-fd="${k}"]`).value||1))});
+  if(i===5)$$('[data-vp]').forEach(x=>W.plan[x.dataset.vp]=+x.value||0);
+  if(i===6){W.monthly=$('#wMon').value;W.saved=$('#wSaved').value;W.goalName=$('#wGN').value.trim();W.goalAmt=$('#wGA').value;W.goalDate=$('#wGD').value;W.invest=($$('[name=wi]:checked')[0]||{}).value||'cushion'}}
+function wizRender(){const n=WSTEPS.length;$('#wprog').innerHTML=Array.from({length:n},(_,k)=>`<i class="${k<=W.i?'on':''}"></i>`).join('');$('#wcount').textContent=`${W.i+1} מתוך ${n}`;
+  const st=$('#wstep');st.className='wstep'+(W.dir<0?' back':'');st.innerHTML=WSTEPS[W.i]();void st.offsetWidth;
+  $('#wBack').style.visibility=W.i?'visible':'hidden';$('#wNext').textContent=W.i===0?'יאללה, מתחילים':W.i===n-1?'שמור והתחל':'המשך';
+  if(W.i===4){const up=()=>{wizCollect();$('#wFixSum').textContent=`סך החיובים הקבועים: ${fm(wFix())} בחודש`};$$('#wstep input').forEach(x=>x.addEventListener('input',()=>{if(x.dataset.fa&&+x.value>0){$(`[data-fi="${x.dataset.fa}"]`).checked=true}up()}));up();
+    $('#wAddF').onclick=()=>{const v=$('#wNewF').value.trim();if(!v)return;wizCollect();W.fixed.push({name:v,cat:guess(v)==='אחר'?'דיור וחשבונות':guess(v),day:1,ess:!/מנוי|נטפליקס|ספוטיפיי|כושר/.test(v),amt:'',on:true});W.dir=1;wizRender()}}
+  if(W.i===5){const up=()=>{wizCollect();const f=freeMoney();$('#wVarSum').innerHTML=`הוצאות שוטפות: ${fm(wVar())}. ${+W.income?(f>=0?`נשארים ${fm(f)} לחיסכון.`:`<span class="bd">חסרים ${fm(-f)} בחודש.</span>`):''}`};$$('#wstep input').forEach(x=>x.addEventListener('input',up));up()}
+  if(W.i===n-1){const sv=$('#wDonut'),fx=wFix(),vr=wVar(),mon=+W.monthly||0,inc=Math.max(+W.income||0,fx+vr+mon,1),r=70,L=2*Math.PI*r;let off=0;
+    sv.innerHTML=[[fx,'var(--mute)'],[vr,'var(--acc)'],[mon,'var(--acc2)'],[Math.max(0,inc-fx-vr-mon),'var(--warn)']].map(([v,c])=>{const len=v/inc*L,o=off;off+=len;return`<circle cx="100" cy="100" r="${r}" fill="none" stroke="${c}" stroke-width="26" stroke-dasharray="0 ${L}" stroke-dashoffset="${-o}" transform="rotate(-90 100 100)" class="g-arc" data-len="${len}" data-l="${L}"/>`}).join('')+`<text x="100" y="96" text-anchor="middle" font-size="13" fill="var(--mute)">הכנסה</text><text x="100" y="118" text-anchor="middle" font-size="20" font-weight="800" fill="var(--ink)">${fm(+W.income||0)}</text>`;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>sv.querySelectorAll('circle').forEach((c,k)=>setTimeout(()=>c.setAttribute('stroke-dasharray',`${c.dataset.len} ${c.dataset.l}`),k*180))))}}
+$('#wNext').onclick=()=>{wizCollect();
+  if(W.i===2&&!(+W.income>0))return toast('רשום הכנסה חודשית, אפשר הערכה');
+  if(W.i===3&&W.balance==='')return toast('רשום את היתרה בעו״ש');
+  if(W.i<WSTEPS.length-1){W.i++;W.dir=1;wizRender();scrollTo(0,0);return}
+  const d=S.d,today=ymd(new Date());d.prof.goals=W.goals;d.prof.income=+W.income||0;d.prof.payday=W.payday;d.prof.done=true;if(!d.prof.startAt)d.prof.startAt=today;
+  d.balance=+W.balance;d.balAt=today;
+  d.fixed=W.fixed.filter(f=>f.on&&+f.amt>0).map(f=>({id:f.id||uid(),name:f.name,amt:+f.amt,day:f.day,cat:f.cat,ess:f.ess,on:true}));
+  d.plan={...W.plan};d.budget=wVar();d.save={...d.save,monthly:+W.monthly||0,saved:+W.saved||0,goalName:W.goalName,goalAmt:+W.goalAmt||0,goalDate:W.goalDate,invest:W.invest};
+  save();$('#wiz').classList.add('hide');W=null;fillSettings();tab('home');toast('התוכנית מוכנה. קופה עוקבת מעכשיו')};
+$('#wBack').onclick=()=>{wizCollect();if(W.i>0){W.i--;W.dir=-1;wizRender();scrollTo(0,0)}};
+$('#rerunWiz').onclick=openWiz;
 
 /* ---------- import ---------- */
 function parseText(t){const first=t.split('\n').slice(0,5).join('\n');const del=[...'\t;,'].sort((a,b)=>first.split(b).length-first.split(a).length)[0];const rows=[];let r=[],f='',q=false;
@@ -461,7 +712,7 @@ function importRows(rows){rows=rows.map(r=>r.map(c=>c instanceof Date||typeof c=
   const have=new Set(S.d.tx.map(t=>t.date+'|'+t.desc+'|'+t.amt));let n=0;
   for(const t of out){const k=t.date+'|'+t.desc+'|'+t.amt;if(have.has(k))continue;have.add(k);S.d.tx.push({id:uid(),date:t.date,desc:t.desc,amt:t.amt,cat:t.amt<0?guess(t.desc):'הכנסה'});n++}
   let msg=`יובאו ${n} תנועות חדשות`+(out.length-n?` (${out.length-n} כפולות דולגו)`:'')+'.';
-  const wb=out.filter(t=>t.bal!=null);if(wb.length){const desc=wb[0].date>wb[wb.length-1].date;const latest=wb.reduce((a,b)=>b.date>a.date||(b.date===a.date&&!desc)?b:a);S.d.balance=latest.bal;msg+=` יתרת העו״ש עודכנה ל-${fm(latest.bal)}.`}
+  const wb=out.filter(t=>t.bal!=null);if(wb.length){const desc=wb[0].date>wb[wb.length-1].date;const latest=wb.reduce((a,b)=>b.date>a.date||(b.date===a.date&&!desc)?b:a);S.d.balance=latest.bal;S.d.balAt=ymd(new Date());msg+=` יתרת העו״ש עודכנה ל-${fm(latest.bal)}.`}
   save();return msg}
 function loadX(){return new Promise((res,rej)=>{if(window.XLSX)return res();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=res;s.onerror=rej;document.head.append(s)})}
 $('#iFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const msg=$('#iMsg');msg.textContent='קורא את הקובץ…';
@@ -469,29 +720,34 @@ $('#iFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)
   catch(err){msg.textContent='לא הצלחתי לקרוא את הקובץ. נסה לשמור אותו כ-CSV או להדביק את הטבלה.'}e.target.value=''});
 $('#iBtn').onclick=()=>{const t=$('#iPaste').value;if(!t.trim())return;$('#iMsg').textContent=importRows(parseText(t));$('#iPaste').value=''};
 
+
 /* ---------- settings ---------- */
-function fillSettings(){const d=S.d;$('#sBudget').value=d.budget;$('#sBig').value=d.big;$('#sBal').value=d.balance??'';$('#sEss').innerHTML=CATS.map((c,i)=>`<label><input type="checkbox" id="ess${i}" value="${c}"${d.ess.includes(c)?' checked':''}>${c}</label>`).join('')}
-$('#setForm').addEventListener('submit',e=>{e.preventDefault();const d=S.d;d.budget=Math.max(0,+$('#sBudget').value||0);d.big=Math.max(0,+$('#sBig').value||0);const b=$('#sBal').value;d.balance=b===''?null:+b;d.ess=$$('#sEss input:checked').map(i=>i.value);save();toast('ההגדרות נשמרו')});
+function fillSettings(){const d=S.d;$('#sBudget').value=d.budget;$('#sBig').value=d.big;$('#sBal').value=d.balance==null?'':Math.round(d.balance*100)/100;$('#balAt').textContent=d.balAt?`היתרה עודכנה ידנית לאחרונה ב-${d.balAt.split('-').reverse().join('/')}. מאז היא מתעדכנת לפי התנועות.`:'';
+  $('#sEss').innerHTML=CATS.map((c,i)=>`<label class="row" style="color:var(--ink);gap:10px;margin:4px 0"><input type="checkbox" class="sw" value="${c}"${d.ess.includes(c)?' checked':''}>${c}</label>`).join('');
+  $('#planSum').textContent=d.prof.done?`הכנסה ${fm(d.prof.income)} (ב-${d.prof.payday} לחודש), חיובים קבועים ${fm(fixedTotal(d))}, הוצאות שוטפות ${fm(d.budget)}, חיסכון ${fm(d.save.monthly)} בחודש.`:'עוד לא מילאת את השאלון.';
+  const base=location.origin+location.pathname;
+  $('#guardLinks').innerHTML=[['כללי (לכל אפליקציה)','check'],['וולט / תן ביס','משלוחים'],['אמזון / עלי / שיין','קניות ואופנה'],['מסעדות ובילויים','מסעדות ובילויים']].map(([t,g])=>{const u=base+'?g='+encodeURIComponent(g);return`<div class="mute" style="margin-top:8px">${t}</div><div class="copyrow"><code>${esc(u)}</code><button type="button" class="ghost" data-copy="${esc(u)}">העתק</button></div>`}).join('')}
+$('#guardLinks').addEventListener('click',async e=>{const u=e.target.dataset?.copy;if(!u)return;try{await navigator.clipboard.writeText(u);toast('הקישור הועתק')}catch(err){toast('סמן את הקישור והעתק')}});
+$('#setForm').addEventListener('submit',e=>{e.preventDefault();const d=S.d;d.budget=Math.max(0,+$('#sBudget').value||0);d.big=Math.max(0,+$('#sBig').value||0);const b=$('#sBal').value;const nb=b===''?null:+b;if(nb!==(d.balance==null?null:Math.round(d.balance*100)/100)){d.balance=nb;d.balAt=ymd(new Date())}d.ess=$$('#sEss input:checked').map(i=>i.value);save();fillSettings();toast('נשמר')});
 $('#bkCopy').onclick=async()=>{const p=profiles().find(x=>x.id===S.id);const txt='KUPA1:'+btoa(JSON.stringify({salt:p.salt,data:await seal(S.key,S.d)}));const o=$('#bkOut');o.value=txt;o.classList.remove('hide');
   try{await navigator.clipboard.writeText(txt);toast('הגיבוי הועתק')}catch(err){o.select();toast('סמן והעתק את הטקסט שהופיע')}};
 $('#bkRestore').onclick=async()=>{try{const t=$('#bkIn').value.trim().replace(/^KUPA1:/,'');const o=JSON.parse(atob(t));const p=profiles().find(x=>x.id===S.id);let d;
-    if(o.salt===p.salt)d=await open_(S.key,o.data);
+    if(o.salt===p.salt)d=migrate(await open_(S.key,o.data));
     if(!d)return toast('הגיבוי שייך לפרופיל אחר. נעל, ובמסך הכניסה בחר "יש לי גיבוי ממכשיר אחר".');
     ask('השחזור יחליף את כל הנתונים הנוכחיים בפרופיל. להמשיך?',()=>{S.d=d;save();fillSettings();$('#bkIn').value='';toast('שוחזר');tab('home')})}
   catch(err){toast('הגיבוי לא תקין או שהקוד לא מתאים')}};
-$('#clrDemo').onclick=()=>{const n=S.d.tx.filter(t=>t.demo).length;if(!n)return toast('אין נתוני דוגמה');S.d.tx=S.d.tx.filter(t=>!t.demo);if(S.d.demoBal){S.d.balance=null;delete S.d.demoBal}if(S.d.demoBud){S.d.budget=6000;delete S.d.demoBud}save();toast(`נמחקו ${n} תנועות דוגמה`);fillSettings()};
-$('#delProf').onclick=()=>ask(`למחוק את הפרופיל "${S.name}" וכל הנתונים שלו מהמכשיר? אי אפשר לבטל.`,()=>{LS.del('kupa.p.'+S.id);setProfiles(profiles().filter(p=>p.id!==S.id));showLock()});
+$('#clrDemo').onclick=()=>{const n=S.d.tx.filter(t=>t.demo).length;if(!n)return toast('אין נתוני דוגמה');S.d.tx=S.d.tx.filter(t=>!t.demo);save();toast(`נמחקו ${n} תנועות דוגמה`);fillSettings()};
+$('#delProf').onclick=()=>ask(`למחוק את הפרופיל "${S.name}" וכל הנתונים שלו מהמכשיר? אי אפשר לבטל.`,()=>{LS.del('kupa.p.'+S.id);setProfiles(profiles().filter(p=>p.id!==S.id));showLock()},'מחק');
 
 /* ---------- demo ---------- */
 $('#demoBtn').onclick=()=>{const now=new Date(),y=now.getFullYear(),m=now.getMonth(),D=now.getDate();
-  const items=[[1,'משכורת',14500],[1,'שכירות',-4200],[2,'שופרסל דיל',-412],[3,'פז דלק',-260],[4,'וולט',-89],[5,'נטפליקס',-55],[6,'רמי לוי',-386],[7,'ארומה',-38],[8,'וולט',-112],[9,'חברת החשמל',-340],[10,'ZARA',-620],[11,'סופר פארם',-94],[12,'וולט',-76],[13,'רב-קו',-100],[14,'סושי בר',-240],[15,'שופרסל',-298],[16,'AliExpress',-185],[17,'וולט',-98],[18,'פרטנר',-99],[19,'סינמה סיטי',-120],[20,'יוחננוף',-354],[22,'KSP',-890],[24,'ארומה',-42],[26,'רמי לוי',-310]];
-  for(const[day,desc,amt]of items)if(day<=D)S.d.tx.push({id:uid(),date:ymd(new Date(y,m,day)),desc,amt,cat:amt>0?'הכנסה':desc==='שכירות'?'דיור וחשבונות':guess(desc),demo:1});
-  if(S.d.balance==null){S.d.balance=3240;S.d.demoBal=1}if(S.d.budget===6000){S.d.budget=9500;S.d.demoBud=1}save();fillSettings();render()};
+  const items=[[2,'שופרסל דיל',-412],[3,'פז דלק',-260],[4,'וולט',-89],[6,'רמי לוי',-386],[7,'ארומה',-38],[8,'וולט',-112],[10,'ZARA',-620],[11,'סופר פארם',-94],[12,'וולט',-76],[13,'רב-קו',-100],[14,'סושי בר',-240],[15,'שופרסל',-298],[16,'AliExpress',-185],[17,'וולט',-98],[19,'סינמה סיטי',-120],[20,'יוחננוף',-354],[22,'KSP',-890],[24,'ארומה',-42],[26,'רמי לוי',-310]];
+  for(const[day,desc,amt]of items)if(day<=D)S.d.tx.push({id:uid(),date:ymd(new Date(y,m,day)),desc,amt,cat:guess(desc),demo:1});
+  save();render()};
 
 showLock();
 try{if('serviceWorker' in navigator&&self===top&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#addForm input,#addForm select,#chkForm input,#chkForm select,#iPaste').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
