@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קופה – התקציב שלי</title>
+<meta name="claude:search" content="אפליקציית ניהול תקציב אישי בעברית שמראה כמה נשאר מהתקציב החודשי, כמה מותר להוציא ביום, ומתריעה על הוצאות לא הכרחיות. אפשר להוסיף הוצאות, לייבא קובץ תנועות עו״ש מהבנק ולבדוק לפני קנייה אם היא בתקציב. כל משתמש נכנס עם פרופיל וקוד משלו והנתונים נשמרים מוצפנים רק במכשיר. מעין ארנק דיגיטלי או מעקב הוצאות בצבעי כחול כהה.">
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="קופה">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e6eeea,#1b2b2d);--card:var(--bg);--soft:var(--bg);--sh1:light-dark(#c3d0ca,#101a1b);--sh2:light-dark(#ffffff,#26393c);--line:light-dark(#d5e2dd,#2a4245);--ink:light-dark(#16302b,#e8f2ef);--mute:light-dark(#5b716b,#9fb7b0);--pri:light-dark(#0f766e,#2bb3a3);--onpri:light-dark(#fff,#06211e);--ok:light-dark(#139c8c,#36c2b0);--warn:light-dark(#d48806,#f2b33d);--bad:light-dark(#d64545,#f07167);--track:light-dark(#e2ece8,#22383b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+h1,h2,h3{line-height:1.1;margin:0 0 .4em;font-weight:800}
+h1{font-size:clamp(32px,8vw,48px)}h2{font-size:22px}
+main{max-width:760px;margin:0 auto;padding:16px}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;min-height:44px;font-size:16px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+textarea{min-height:110px}
+button{min-height:44px;border:0;border-radius:12px;padding:10px 16px;background:var(--pri);color:var(--onpri);font-weight:700;cursor:pointer}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+button.danger{background:var(--bad);color:#fff}
+:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 1px 2px #16302b0d}
+.logo{width:44px;height:44px;flex:none;border-radius:11px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mute{color:var(--mute);font-size:14px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#lock{min-height:100vh;display:grid;align-content:center}
+.lockhero{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.lockhero .logo{width:76px;height:76px;border-radius:19px;box-shadow:0 8px 24px #0f766e40}
+.plist{display:grid;gap:8px}
+.plist button{background:var(--soft);color:var(--ink);text-align:start;display:flex;justify-content:space-between}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.shield{border-inline-start:4px solid var(--pri);padding-inline-start:12px}
+</style>
+<main id="lock">
+  <div class="lockhero">
+    <svg viewBox="0 0 512 512" aria-hidden="true" class="logo">
+<defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14a08f"/><stop offset="1" stop-color="#0b5f58"/></linearGradient></defs>
+<rect width="512" height="512" rx="116" fill="url(#lg)"/>
+<circle cx="256" cy="256" r="150" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="44"/>
+<path d="M256 106 A150 150 0 1 1 106 256" fill="none" stroke="#ffffff" stroke-width="44" stroke-linecap="round"/>
+<circle cx="106" cy="256" r="30" fill="#f6b73c"/>
+<rect x="196" y="270" width="120" height="34" rx="17" fill="#f6b73c"/>
+<rect x="196" y="226" width="120" height="34" rx="17" fill="#ffd27a"/>
+<rect x="196" y="182" width="120" height="34" rx="17" fill="#ffffff"/>
+</svg>
+
+    <div><h1>קופה</h1><div class="mute">יודעת כמה נשאר לך, ועוזרת לא לחרוג</div></div>
+  </div>
+
+  <section class="card" id="pickBox">
+    <h2>מי נכנס?</h2>
+    <div class="plist" id="plist"></div>
+    <p class="mute" id="noProf">עוד אין פרופילים במכשיר הזה. צור את הראשון למטה.</p>
+  </section>
+
+  <section class="card hide" id="pinBox">
+    <h2 id="pinTitle">הזן קוד</h2>
+    <form id="pinForm">
+      <label for="pinIn">קוד אישי</label>
+      <input id="pinIn" type="password" inputmode="numeric" autocomplete="off" maxlength="8">
+      <p class="mute" id="pinErr" role="alert"></p>
+      <div class="row"><button type="submit">כניסה</button><button type="button" class="ghost" id="pinBack">חזרה</button></div>
+    </form>
+  </section>
+
+  <section class="card" id="newBox">
+    <h2>פרופיל חדש</h2>
+    <form id="newForm">
+      <label for="npName">שם</label>
+      <input id="npName" maxlength="24" autocomplete="off">
+      <div class="grid2">
+        <div><label for="npPin">קוד (4–8 ספרות)</label><input id="npPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></div>
+        <div><label for="npPin2">שוב הקוד</label><input id="npPin2" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></div>
+      </div>
+      <p class="mute" id="npErr" role="alert"></p>
+      <button type="submit">צור פרופיל</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <details><summary><b>יש לי גיבוי ממכשיר אחר</b></summary>
+    <form id="rsForm">
+      <label for="rsTxt">הדבק את טקסט הגיבוי</label><textarea id="rsTxt"></textarea>
+      <div class="grid2"><div><label for="rsName">שם לפרופיל</label><input id="rsName" maxlength="24"></div>
+      <div><label for="rsPin">הקוד של הגיבוי</label><input id="rsPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></div></div>
+      <p class="mute" id="rsErr" role="alert"></p>
+      <button type="submit">שחזר פרופיל</button>
+    </form></details>
+  </section>
+  <p class="mute shield">פרטיות: הנתונים של כל פרופיל מוצפנים (AES‑256) בקוד שלו ונשמרים רק בדפדפן של המכשיר הזה. שום נתון לא נשלח לשרת, ואין חיבור לבנק עם סיסמה. בלי הקוד אי אפשר לשחזר אותם, אז כדאי לשמור גיבוי בהגדרות. הקוד פתוח לבדיקה ב-<a href="https://github.com/liors24/kupa" style="color:var(--pri)">GitHub</a>, והדפדפן חוסם את האפליקציה מלשלוח מידע לכל כתובת.</p>
+</main>
+
+<style>
+#app header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#app header button{min-height:40px;padding:6px 12px}
+nav{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:color-mix(in srgb,var(--bg) 92%,transparent);padding:8px;border-top:1px solid var(--line);backdrop-filter:blur(6px);padding-bottom:max(8px,env(safe-area-inset-bottom))}
+nav button{background:transparent;color:var(--mute);padding:6px 2px;font-size:13px;font-weight:500}
+nav button[aria-current=true]{background:var(--soft);color:var(--pri);font-weight:700}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:8px 0 4px}
+.ring{width:min(72vw,300px);aspect-ratio:1}
+.ring .big{font:800 34px Rubik,sans-serif;fill:var(--ink)}
+.ring .small{font:500 14px Rubik,sans-serif;fill:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{background:var(--card);box-shadow:0 1px 2px #16302b0d;border:1px solid var(--line);border-radius:16px;padding:12px}
+.kpi b{display:block;font-size:24px;font-weight:800;line-height:1.2}
+.kpi span{font-size:13px;color:var(--mute)}
+.al{display:flex;gap:10px;padding:10px 12px;border-radius:12px;margin:8px 0;background:color-mix(in srgb,var(--ok) 12%,var(--card));border-inline-start:5px solid var(--ok)}
+.al.y{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 13%,var(--card))}.al.r{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--ok)}
+.bar i.n{background:var(--warn)}
+.bar em{font-style:normal;text-align:end}
+.tx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tx .amt{font-weight:700;text-align:end}.tx .amt.p{color:var(--ok)}
+.tx .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;grid-column:1/-1}
+.tx select{width:auto;min-height:36px;padding:4px 8px;font-size:14px}
+.tx button{min-height:36px;padding:4px 10px;font-size:13px}
+.verdict{border-radius:16px;padding:16px;margin-top:12px}
+.verdict.g{background:color-mix(in srgb,var(--ok) 12%,var(--card));border:2px solid var(--ok)}.verdict.y{background:color-mix(in srgb,var(--warn) 13%,var(--card));border:2px solid var(--warn)}.verdict.r{background:color-mix(in srgb,var(--bad) 12%,var(--card));border:2px solid var(--bad)}
+.verdict h3{font-size:26px}
+.chk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
+.chk label{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px;margin:4px 0}
+.chk input{width:22px;min-height:22px}
+.sample{font-size:12px;color:var(--warn)}
+</style>
+<div id="app" class="hide">
+<main>
+  <header><div class="row" style="flex-wrap:nowrap"><svg viewBox="0 0 512 512" aria-hidden="true" class="logo">
+<defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14a08f"/><stop offset="1" stop-color="#0b5f58"/></linearGradient></defs>
+<rect width="512" height="512" rx="116" fill="url(#lg)"/>
+<circle cx="256" cy="256" r="150" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="44"/>
+<path d="M256 106 A150 150 0 1 1 106 256" fill="none" stroke="#ffffff" stroke-width="44" stroke-linecap="round"/>
+<circle cx="106" cy="256" r="30" fill="#f6b73c"/>
+<rect x="196" y="270" width="120" height="34" rx="17" fill="#f6b73c"/>
+<rect x="196" y="226" width="120" height="34" rx="17" fill="#ffd27a"/>
+<rect x="196" y="182" width="120" height="34" rx="17" fill="#ffffff"/>
+</svg>
+<div><div class="mute">שלום,</div><h2 id="who" style="margin:0"></h2></div></div><button class="ghost" id="lockBtn">נעל</button></header>
+
+  <section id="t-home">
+    <div class="hero">
+      <div class="dial" role="img" aria-label="כמה נשאר מהתקציב החודשי">
+        <div class="face">
+          <svg viewBox="0 0 200 200" aria-hidden="true"><circle id="ringArc" cx="100" cy="100" r="85" fill="none" style="stroke:var(--ok)" stroke-width="20" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="0 534"/></svg>
+          <div class="knob"><span class="mute">נשאר החודש</span><b id="ringVal"></b><span id="ringSub" class="mute"></span></div>
+        </div>
+      </div>
+      <div id="sampleNote" class="sample hide">מוצגים נתוני דוגמה – אפשר למחוק אותם בהגדרות</div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="card"><h2>התראות</h2><div id="alerts"></div></div>
+    <div class="card"><h2>לאן הלך הכסף החודש</h2><div class="mute">טורקיז = הכרחי · כתום = לא הכרחי</div><div id="cats"></div></div>
+    <div class="card"><h2>תנועות אחרונות</h2><div id="txs"></div>
+      <div id="empty" class="hide"><p class="mute">עוד אין תנועות. הוסף הוצאה, ייבא קובץ מהבנק, או נסה איך זה נראה:</p><button class="ghost" id="demoBtn">טען נתוני דוגמה</button></div>
+    </div>
+  </section>
+
+  <section id="t-add" class="hide card">
+    <h2>הוספת תנועה</h2>
+    <form id="addForm">
+      <div class="grid2">
+        <div><label for="aType">סוג</label><select id="aType"><option value="out">הוצאה</option><option value="in">הכנסה</option></select></div>
+        <div><label for="aAmt">סכום (₪)</label><input id="aAmt" type="number" inputmode="decimal" min="0" step="0.01" required></div>
+      </div>
+      <label for="aDesc">תיאור</label><input id="aDesc" maxlength="60" placeholder="למשל: שופרסל, וולט, דלק">
+      <div class="grid2">
+        <div><label for="aCat">קטגוריה</label><select id="aCat"></select></div>
+        <div><label for="aDate">תאריך</label><input id="aDate" type="date"></div>
+      </div>
+      <p class="mute">אם הגדרת יתרת עו״ש, היא תתעדכן לפי התנועה.</p>
+      <button type="submit">שמור</button>
+    </form>
+  </section>
+
+  <section id="t-check" class="hide card">
+    <h2>רגע לפני שקונים</h2>
+    <p class="mute">בדוק אם קנייה מתאימה לתקציב לפני שאתה מוציא.</p>
+    <form id="chkForm">
+      <div class="grid2">
+        <div><label for="cAmt">כמה זה עולה (₪)</label><input id="cAmt" type="number" inputmode="decimal" min="0" step="0.01" required></div>
+        <div><label for="cCat">קטגוריה</label><select id="cCat"></select></div>
+      </div>
+      <label for="cDesc">מה זה (לא חובה)</label><input id="cDesc" maxlength="60">
+      <button type="submit">בדוק</button>
+    </form>
+    <div id="verdict"></div>
+  </section>
+
+  <section id="t-imp" class="hide card">
+    <h2>ייבוא תנועות עו״ש</h2>
+    <p class="mute">באתר או באפליקציה של הבנק: עו״ש ← תנועות בחשבון ← ייצוא לאקסל. בחר כאן את הקובץ (xlsx, xls או csv). הקובץ נקרא רק בתוך הדפדפן ולא עולה לשום מקום. תנועות כפולות מסוננות אוטומטית.</p>
+    <label for="iFile">קובץ מהבנק או מחברת האשראי</label>
+    <input id="iFile" type="file" accept=".csv,.txt,.xlsx,.xls">
+    <label for="iPaste">או הדבק כאן טבלה (מועתקת מאקסל)</label>
+    <textarea id="iPaste" placeholder="תאריך, תיאור, חובה, זכות, יתרה"></textarea>
+    <button id="iBtn" type="button">ייבא מהטקסט</button>
+    <p id="iMsg" role="status"></p>
+  </section>
+
+  <section id="t-set" class="hide">
+    <div class="card"><h2>תקציב והתראות</h2>
+      <form id="setForm">
+        <div class="grid2">
+          <div><label for="sBudget">תקציב חודשי להוצאות (₪)</label><input id="sBudget" type="number" inputmode="decimal" min="0"></div>
+          <div><label for="sBig">התרע על הוצאה לא הכרחית מעל (₪)</label><input id="sBig" type="number" inputmode="decimal" min="0"></div>
+        </div>
+        <label for="sBal">יתרת עו״ש נוכחית (₪, אפשר במינוס)</label><input id="sBal" type="number" inputmode="decimal" step="0.01">
+        <label>קטגוריות שנחשבות הכרחיות</label><div class="chk" id="sEss"></div>
+        <button type="submit">שמור הגדרות</button>
+      </form>
+    </div>
+    <div class="card"><h2>גיבוי</h2>
+      <p class="mute">הגיבוי מוצפן בקוד שלך. העתק ושמור אותו (למשל בהערה פרטית). כך גם מעבירים את הנתונים למכשיר אחר: במסך הכניסה שם בוחרים "יש לי גיבוי ממכשיר אחר".</p>
+      <div class="row"><button type="button" id="bkCopy">העתק גיבוי</button></div>
+      <textarea id="bkOut" readonly class="hide" aria-label="טקסט הגיבוי"></textarea>
+      <label for="bkIn">שחזור מגיבוי לפרופיל הזה</label><textarea id="bkIn"></textarea>
+      <button type="button" class="ghost" id="bkRestore">שחזר</button>
+    </div>
+    <div class="card"><h2>ניקוי</h2>
+      <div class="row"><button type="button" class="ghost" id="clrDemo">מחק נתוני דוגמה</button><button type="button" class="danger" id="delProf">מחק פרופיל</button></div>
+      <p class="mute">המכשיר ננעל לבד אחרי 3 דקות בלי פעילות.</p>
+    </div>
+  </section>
+</main>
+<nav id="nav">
+  <button data-t="home" aria-current="true">סקירה</button>
+  <button data-t="add">הוספה</button>
+  <button data-t="check">לפני קנייה</button>
+  <button data-t="imp">ייבוא</button>
+  <button data-t="set">הגדרות</button>
+</nav>
+</div>
+
+<style>
+#modal{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:16px;z-index:9}
+#modal .card{max-width:420px;width:100%}
+#toast{position:fixed;inset-inline:16px;bottom:84px;margin:auto;max-width:420px;background:var(--ink);color:var(--bg);font-weight:700;padding:12px 16px;border-radius:12px;z-index:10;text-align:center}
+</style>
+<style>
+.card,.kpi{border:0;box-shadow:8px 8px 18px var(--sh1),-8px -8px 18px var(--sh2)}
+input,select,textarea{border:0;box-shadow:inset 4px 4px 9px var(--sh1),inset -4px -4px 9px var(--sh2)}
+button{box-shadow:5px 5px 12px var(--sh1),-5px -5px 12px var(--sh2);transition:box-shadow .15s,transform .15s}
+button:active{box-shadow:inset 4px 4px 9px var(--sh1),inset -4px -4px 9px var(--sh2);transform:scale(.98)}
+button.ghost{border:0;background:var(--bg)}
+.plist button{box-shadow:5px 5px 12px var(--sh1),-5px -5px 12px var(--sh2)}
+nav{border-top:0;box-shadow:0 -6px 16px var(--sh1)}
+nav button{box-shadow:none}
+nav button[aria-current=true]{box-shadow:inset 4px 4px 9px var(--sh1),inset -4px -4px 9px var(--sh2)}
+.hero{padding:18px 0 10px}
+.dial{width:min(76vw,300px);aspect-ratio:1;border-radius:50%;padding:16px;box-shadow:14px 14px 30px var(--sh1),-14px -14px 30px var(--sh2)}
+.face{position:relative;width:100%;height:100%;border-radius:50%;box-shadow:inset 8px 8px 16px var(--sh1),inset -8px -8px 16px var(--sh2)}
+.face svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#ringArc{filter:drop-shadow(0 0 4px color-mix(in srgb,currentColor 30%,transparent));transition:stroke-dasharray .8s ease}
+.knob{position:absolute;inset:19%;border-radius:50%;display:grid;place-content:center;text-align:center;gap:0;box-shadow:8px 8px 16px var(--sh1),-8px -8px 16px var(--sh2)}
+.knob b{font-size:clamp(24px,7.5vw,34px);font-weight:800;line-height:1.15}
+.knob .mute{font-size:13px}
+.kpi{padding:14px}
+.pill{height:12px;border-radius:8px;margin-top:10px;padding:2px;box-shadow:inset 3px 3px 6px var(--sh1),inset -3px -3px 6px var(--sh2)}
+.pill i{display:block;height:100%;border-radius:6px;box-shadow:1px 1px 3px var(--sh1);transition:width .6s ease}
+.bar .pill{margin:0;height:14px}
+.bar .pill i{background:var(--ok)}.bar .pill i.n{background:var(--warn)}
+.al{box-shadow:inset 3px 3px 7px var(--sh1),inset -3px -3px 7px var(--sh2)}
+.verdict{border:0!important;box-shadow:inset 5px 5px 12px var(--sh1),inset -5px -5px 12px var(--sh2)}
+.verdict.g h3{color:var(--ok)}.verdict.y h3{color:var(--warn)}.verdict.r h3{color:var(--bad)}
+.chk input{appearance:none;-webkit-appearance:none;width:46px;min-height:26px;height:26px;padding:0;border-radius:13px;position:relative;flex:none;cursor:pointer;box-shadow:inset 3px 3px 6px var(--sh1),inset -3px -3px 6px var(--sh2)}
+.chk input::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:var(--bg);box-shadow:2px 2px 5px var(--sh1),-1px -1px 3px var(--sh2);transition:inset-inline-start .2s,background .2s}
+.chk input:checked{background:color-mix(in srgb,var(--ok) 30%,var(--bg))}
+.chk input:checked::after{inset-inline-start:23px;background:var(--ok)}
+#modal .card{background:var(--bg)}
+</style>
+<div id="modal" class="hide"><div class="card"><p id="mText"></p><div class="row"><button class="danger" id="mYes">כן, מחק</button><button class="ghost" id="mNo">ביטול</button></div></div></div>
+<div id="toast" class="hide" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const enc=new TextEncoder(),dec=new TextDecoder();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const b64=u=>{u=new Uint8Array(u);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+const ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const nf=new Intl.NumberFormat('he-IL',{style:'currency',currency:'ILS',maximumFractionDigits:0});
+const fm=n=>nf.format(Math.round(n||0));
+const pc=n=>Math.round(n*100)+'%';
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const uid=()=>b64(crypto.getRandomValues(new Uint8Array(9))).replace(/[+/=]/g,'x');
+
+const CATS=['סופר ומזון','דיור וחשבונות','תחבורה','בריאות','חינוך וילדים','מסעדות ובילויים','משלוחים','קניות ואופנה','מנויים','אחר'];
+const ESS=['סופר ומזון','דיור וחשבונות','תחבורה','בריאות','חינוך וילדים'];
+const KW=[[/סופר.?פארם|מכבי|כללית|מאוחדת|לאומית|בית מרקחת|רופא|super-?pharm/i,'בריאות'],[/וולט|wolt|תן ביס|10bis|סיבוס|cibus|משלוח/i,'משלוחים'],[/שופרסל|רמי לוי|ויקטורי|יוחננוף|אושר עד|טיב טעם|יינות ביתן|חצי חינם|מכולת|קרפור|carrefour|סופר|shufersal/i,'סופר ומזון'],[/netflix|נטפליקס|spotify|ספוטיפיי|apple\.com|itunes|youtube|disney|מנוי|chatgpt|openai|google one/i,'מנויים'],[/פז |דלק|סונול|דור אלון|רב.?קו|רכבת|gett|yango|מונית|חניה|פנגו|כביש 6|אגד|דן /i,'תחבורה'],[/חשמל|מים|ארנונה|בזק|פרטנר|סלקום|הוט|גז|ועד בית|שכירות|שכ"ד|משכנתא|ביטוח|partner|cellcom/i,'דיור וחשבונות'],[/גן |צהרון|בית ספר|חוג|מעון/i,'חינוך וילדים'],[/zara|castro|קסטרו|h&m|fox|פוקס|aliexpress|amazon|אמזון|shein|terminal|איקאה|ikea|ksp|באג|next/i,'קניות ואופנה'],[/קפה|ארומה|מסעדה|בר |פאב|סינמה|קולנוע|פיצה|בורגר|מקדונלד|שווארמה|סושי/i,'מסעדות ובילויים']];
+const guess=d=>{for(const[r,c]of KW)if(r.test(d||''))return c;return 'אחר'};
+
+let S=null,pick=null,fails=0,waitUntil=0,last=Date.now();
+const profiles=()=>{try{return JSON.parse(LS.get('kupa.profiles')||'[]')}catch(e){return[]}};
+const setProfiles=p=>LS.set('kupa.profiles',JSON.stringify(p));
+const newData=()=>({v:1,budget:6000,big:400,balance:null,ess:[...ESS],tx:[]});
+
+async function deriveKey(pin,salt){const base=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function seal(key,obj){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(obj)));return JSON.stringify({iv:b64(iv),ct:b64(ct)})}
+async function open_(key,txt){const o=JSON.parse(txt);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(o.iv)},key,ub64(o.ct));return JSON.parse(dec.decode(pt))}
+async function save(){if(!S)return;const ok=LS.set('kupa.p.'+S.id,await seal(S.key,S.d));if(!ok)toast('לא הצלחתי לשמור במכשיר – שמור גיבוי בהגדרות')}
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.remove('hide');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.add('hide'),3200)}
+function ask(text,yes){$('#mText').textContent=text;$('#modal').classList.remove('hide');$('#mYes').onclick=()=>{$('#modal').classList.add('hide');yes()};$('#mNo').onclick=()=>$('#modal').classList.add('hide')}
+
+/* ---------- lock screen ---------- */
+function showLock(){S=null;$('#app').classList.add('hide');$('#lock').classList.remove('hide');$('#pinBox').classList.add('hide');$('#pickBox').classList.remove('hide');$$('#lock input').forEach(i=>i.value='');$('#bkOut').value='';const p=profiles();$('#plist').innerHTML=p.map(x=>`<button type="button" data-id="${esc(x.id)}"><span>${esc(x.name)}</span><span>←</span></button>`).join('');$('#noProf').classList.toggle('hide',p.length>0)}
+$('#plist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick=profiles().find(p=>p.id===b.dataset.id);if(!pick)return;$('#pinTitle').textContent='הקוד של '+pick.name;$('#pickBox').classList.add('hide');$('#pinBox').classList.remove('hide');$('#pinErr').textContent='';$('#pinIn').focus()});
+$('#pinBack').onclick=showLock;
+$('#pinForm').addEventListener('submit',async e=>{e.preventDefault();if(Date.now()<waitUntil){$('#pinErr').textContent='יותר מדי ניסיונות. נסה שוב בעוד '+Math.ceil((waitUntil-Date.now())/1000)+' שניות';return}
+  const pin=$('#pinIn').value;$('#pinErr').textContent='בודק…';
+  try{const key=await deriveKey(pin,ub64(pick.salt));const d=await open_(key,LS.get('kupa.p.'+pick.id));fails=0;enter(pick,key,d)}
+  catch(err){fails++;if(fails>=5){waitUntil=Date.now()+30000*Math.pow(2,fails-5)}$('#pinErr').textContent='קוד שגוי';$('#pinIn').value=''}});
+$('#newForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('#npName').value.trim(),a=$('#npPin').value,b=$('#npPin2').value;
+  if(!name)return $('#npErr').textContent='צריך שם';if(!/^\d{4,8}$/.test(a))return $('#npErr').textContent='הקוד צריך להיות 4 עד 8 ספרות';if(a!==b)return $('#npErr').textContent='הקודים לא תואמים';
+  if(!window.crypto?.subtle)return $('#npErr').textContent='הדפדפן הזה לא תומך בהצפנה, נסה דפדפן אחר';
+  $('#npErr').textContent='יוצר…';const salt=crypto.getRandomValues(new Uint8Array(16));const prof={id:uid(),name,salt:b64(salt)};const key=await deriveKey(a,salt);const d=newData();
+  if(!LS.set('kupa.p.'+prof.id,await seal(key,d))){$('#npErr').textContent='הדפדפן חוסם שמירה מקומית, אז הנתונים לא יישמרו אחרי סגירה';}
+  setProfiles([...profiles(),prof]);$('#npErr').textContent='';enter(prof,key,d)});
+
+$('#rsForm').addEventListener('submit',async e=>{e.preventDefault();const er=$('#rsErr');try{const o=JSON.parse(atob($('#rsTxt').value.trim().replace(/^KUPA1:/,'')));const name=$('#rsName').value.trim()||'פרופיל משוחזר';er.textContent='בודק…';
+  const key=await deriveKey($('#rsPin').value,ub64(o.salt));const d=await open_(key,o.data);const prof={id:uid(),name,salt:o.salt};LS.set('kupa.p.'+prof.id,await seal(key,d));setProfiles([...profiles(),prof]);er.textContent='';$('#rsTxt').value='';enter(prof,key,d)}
+  catch(err){er.textContent='הגיבוי לא תקין או שהקוד שגוי'}});
+function enter(p,key,d){S={id:p.id,name:p.name,key,d};$('#lock').classList.add('hide');$('#app').classList.remove('hide');$('#who').textContent=p.name;$$('#lock input').forEach(i=>i.value='');tab('home');fillSettings();last=Date.now()}
+$('#lockBtn').onclick=showLock;
+for(const ev of['pointerdown','keydown','scroll'])addEventListener(ev,()=>last=Date.now(),{passive:true});
+setInterval(()=>{if(S&&Date.now()-last>180000)showLock()},10000);
+let hiddenAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(S&&hiddenAt&&Date.now()-hiddenAt>60000)showLock()});
+
+/* ---------- tabs ---------- */
+function tab(t){$$('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===t));['home','add','check','imp','set'].forEach(x=>$('#t-'+x).classList.toggle('hide',x!==t));if(t==='home')render();scrollTo(0,0)}
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)});
+const catOpts=(sel,auto)=>(auto?'<option value="auto">זיהוי אוטומטי</option>':'')+CATS.map(c=>`<option${c===sel?' selected':''}>${c}</option>`).join('');
+$('#aCat').innerHTML=catOpts(null,true);$('#cCat').innerHTML=catOpts('קניות ואופנה');$('#aDate').value=ymd(new Date());
+
+/* ---------- numbers ---------- */
+function stats(){const d=S.d,now=new Date(),ym=ymd(now).slice(0,7),dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),day=now.getDate(),left=dim-day+1;
+  const m=d.tx.filter(t=>t.date.startsWith(ym));let spent=0,inc=0,non=0;const by={};
+  for(const t of m){if(t.amt<0){const a=-t.amt;spent+=a;by[t.cat]=(by[t.cat]||0)+a;if(!d.ess.includes(t.cat))non+=a}else inc+=t.amt}
+  const rem=d.budget-spent;return{m,spent,inc,non,by,rem,dim,day,left,daily:rem/left,expected:d.budget*day/dim,proj:day?spent/day*dim:0}}
+
+function alerts(s){const d=S.d,A=[];
+  if(d.budget<=0)A.push(['y','לא הוגדר תקציב חודשי. קבע אותו בהגדרות כדי לקבל התראות.']);
+  else{
+    if(s.rem<0)A.push(['r',`חרגת מהתקציב החודשי ב-${fm(-s.rem)}. כדאי לעצור הוצאות לא הכרחיות עד סוף החודש.`]);
+    else if(s.spent/d.budget>=.8)A.push(['y',`ניצלת ${pc(s.spent/d.budget)} מהתקציב ונשארו עוד ${s.left} ימים בחודש.`]);
+    if(s.rem>=0&&s.spent>s.expected*1.1&&s.day>2)A.push(['y',`קצב ההוצאה מהיר מהתכנון: בקצב הזה תסיים את החודש עם הוצאות של ${fm(s.proj)} מתוך ${fm(d.budget)}.`]);
+  }
+  if(s.spent>0&&s.non/s.spent>.35){const top=Object.entries(s.by).filter(([c])=>!d.ess.includes(c)).sort((a,b)=>b[1]-a[1])[0];A.push(['y',`${pc(s.non/s.spent)} מההוצאות החודש לא הכרחיות (${fm(s.non)}). הכי הרבה הלך על ${top?top[0]:''}.`])}
+  const wk=ymd(new Date(Date.now()-7*864e5));
+  for(const t of s.m)if(t.amt<0&&-t.amt>=d.big&&!d.ess.includes(t.cat)&&t.date>=wk)A.push(['y',`הוצאה גדולה לא הכרחית: ${t.desc||t.cat} – ${fm(-t.amt)}.`]);
+  const del=s.m.filter(t=>t.cat==='משלוחים'&&t.amt<0);if(del.length>=4)A.push(['y',`הזמנת משלוחים ${del.length} פעמים החודש, בסך ${fm(s.by['משלוחים'])}.`]);
+  if(d.balance!=null&&d.balance<0)A.push(['r',`חשבון העו״ש במינוס של ${fm(-d.balance)}. מינוס עולה ריבית, כדאי לסגור אותו קודם.`]);
+  if(!A.length)A.push(['g','הכול בשליטה. אתה בקצב טוב החודש.']);return A}
+
+function render(){const d=S.d,s=stats();
+  const used=d.budget>0?Math.min(1,s.spent/d.budget):0,L=2*Math.PI*85,left=1-used;
+  const col=used<.6?'var(--ok)':used<.85?'var(--warn)':'var(--bad)';
+  $('#ringArc').style.stroke=col;$('#ringArc').setAttribute('stroke-dasharray',`${(s.rem>0?left:0)*L} ${L}`);
+  $('#ringVal').textContent=fm(s.rem);$('#ringVal').style.color=s.rem<0?'var(--bad)':'';
+  $('#ringSub').textContent=d.budget>0?`מתוך ${fm(d.budget)}`:'לא הוגדר תקציב';
+  $('#sampleNote').classList.toggle('hide',!d.tx.some(t=>t.demo));
+  const norm=d.budget/s.dim||1,cl=(v,g,y)=>v>=g?'var(--ok)':v>=y?'var(--warn)':'var(--bad)',inv=(v,g,y)=>v<=g?'var(--ok)':v<=y?'var(--warn)':'var(--bad)';
+  const k=[[fm(Math.max(0,s.daily)),'מותר להוציא היום ובכל יום עד סוף החודש',Math.max(0,s.daily)/norm/1.5,cl(s.daily/norm,.8,.4)],[d.balance==null?'—':fm(d.balance),'יתרת עו״ש'+(d.balance==null?' (קבע בהגדרות)':''),d.balance==null?0:(d.balance)/(d.budget||1),d.balance<0?'var(--bad)':'var(--pri)'],[fm(s.spent),`הוצאת החודש (${s.left} ימים נשארו)`,d.budget?s.spent/d.budget:0,inv(d.budget?s.spent/d.budget:0,.6,.85)],[fm(s.non),'מזה לא הכרחי',s.spent?s.non/s.spent:0,inv(s.spent?s.non/s.spent:0,.2,.35)]];
+  $('#kpis').innerHTML=k.map(([b,t,r,c])=>`<div class="kpi"><b>${esc(b)}</b><span>${esc(t)}</span><div class="pill"><i style="width:${Math.round(Math.min(1,Math.max(0,r))*100)}%;background:${c}"></i></div></div>`).join('');
+  $('#alerts').innerHTML=alerts(s).map(([c,t])=>`<div class="al ${c}">${esc(t)}</div>`).join('');
+  const cats=Object.entries(s.by).sort((a,b)=>b[1]-a[1]),mx=cats[0]?.[1]||1;
+  $('#cats').innerHTML=cats.length?cats.map(([c,v])=>`<div class="bar"><span>${esc(c)}</span><div class="pill"><i class="${d.ess.includes(c)?'':'n'}" style="width:${Math.max(4,v/mx*100)}%"></i></div><em>${fm(v)}</em></div>`).join(''):'<p class="mute">אין הוצאות החודש.</p>';
+  const list=[...d.tx].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,40);
+  $('#empty').classList.toggle('hide',d.tx.length>0);
+  $('#txs').innerHTML=list.map(t=>`<div class="tx"><div>${esc(t.desc||t.cat)}</div><div class="amt ${t.amt>0?'p':''}">${t.amt>0?'+':''}${fm(t.amt)}</div><div class="meta"><span class="mute">${esc(t.date.split('-').reverse().join('/'))}</span>${t.amt<0?`<select data-id="${esc(t.id)}" aria-label="קטגוריה">${catOpts(t.cat)}</select>`:'<span class="mute">הכנסה</span>'}<button class="ghost" data-del="${esc(t.id)}">מחק</button></div></div>`).join('')}
+
+$('#txs').addEventListener('change',e=>{const t=S.d.tx.find(x=>x.id===e.target.dataset.id);if(t){t.cat=e.target.value;save();render()}});
+$('#txs').addEventListener('click',e=>{const id=e.target.dataset?.del;if(!id)return;const t=S.d.tx.find(x=>x.id===id);ask(`למחוק את "${t.desc||t.cat}"?`,()=>{if(t.manual&&S.d.balance!=null)S.d.balance-=t.amt;S.d.tx=S.d.tx.filter(x=>x.id!==id);save();render()})});
+
+/* ---------- add ---------- */
+$('#addForm').addEventListener('submit',e=>{e.preventDefault();const a=+$('#aAmt').value;if(!(a>0))return toast('הזן סכום');const out=$('#aType').value==='out',desc=$('#aDesc').value.trim();let cat=$('#aCat').value;if(cat==='auto')cat=guess(desc);
+  const t={id:uid(),date:$('#aDate').value||ymd(new Date()),desc,amt:out?-a:a,cat:out?cat:'הכנסה',manual:1};S.d.tx.push(t);if(S.d.balance!=null)S.d.balance+=t.amt;save();
+  $('#addForm').reset();$('#aDate').value=ymd(new Date());toast(out?`נשמר: ${fm(a)} ב${cat}`:'ההכנסה נשמרה');tab('home')});
+
+/* ---------- check ---------- */
+$('#chkForm').addEventListener('submit',e=>{e.preventDefault();const a=+$('#cAmt').value,cat=$('#cCat').value;if(!(a>0))return;const s=stats(),d=S.d,ess=d.ess.includes(cat),after=s.rem-a,da=after/s.left,norm=d.budget/s.dim;let v;
+  if(d.budget<=0)v=['y','קודם קבע תקציב','בלי תקציב חודשי אין לי מול מה לבדוק. אפשר לקבוע אותו בהגדרות.'];
+  else if(after<0)v=['r','לא כדאי עכשיו',`הקנייה תחרוג מהתקציב ב-${fm(-after)}.`+(ess?' אם זה באמת הכרחי, קצץ בקטגוריות הלא הכרחיות עד סוף החודש.':' כדאי לדחות לחודש הבא.')];
+  else if(!ess&&a>s.rem*.25)v=['y','חכה 48 שעות',`זו הוצאה לא הכרחית שלוקחת ${pc(a/s.rem)} ממה שנשאר לך החודש. אם תרצה אותה גם בעוד יומיים, אחריה יישארו ${fm(da)} ליום.`];
+  else if(d.balance!=null&&d.balance-a<0)v=['y','זה יכניס את העו״ש למינוס',`בתקציב זה מסתדר, אבל יתרת העו״ש תרד ל-${fm(d.balance-a)}.`];
+  else if(da<norm*.5)v=['y','אפשר, אבל בזהירות',`אחרי הקנייה יישארו ${fm(da)} ליום, פחות מחצי מהקצב הרגיל שלך (${fm(norm)}).`];
+  else v=['g','זה בתקציב',`אחרי הקנייה יישארו ${fm(after)} החודש, בערך ${fm(da)} ליום.`];
+  $('#verdict').innerHTML=`<div class="verdict ${v[0]}"><h3>${esc(v[1])}</h3><p>${esc(v[2])}</p><button type="button" class="ghost" id="cLog">קניתי – רשום כהוצאה</button></div>`;
+  $('#cLog').onclick=()=>{const t={id:uid(),date:ymd(new Date()),desc:$('#cDesc').value.trim(),amt:-a,cat,manual:1};S.d.tx.push(t);if(S.d.balance!=null)S.d.balance-=a;save();$('#chkForm').reset();$('#verdict').innerHTML='';toast('נרשם');tab('home')}});
+
+/* ---------- import ---------- */
+function parseText(t){const first=t.split('\n').slice(0,5).join('\n');const del=[...'\t;,'].sort((a,b)=>first.split(b).length-first.split(a).length)[0];const rows=[];let r=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===del){r.push(f);f=''}else if(c==='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!=='\r')f+=c}
+  if(f||r.length){r.push(f);rows.push(r)}return rows}
+function pDate(v){if(v instanceof Date&&!isNaN(v))return ymd(v);if(typeof v==='number'&&v>20000&&v<80000)return ymd(new Date(Date.UTC(1899,11,30)+v*864e5+43200000));const s=String(v||'');let m=s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;m=s.match(/(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/);if(!m)return null;let y=+m[3];if(y<100)y+=2000;const mo=+m[2],da=+m[1];if(mo<1||mo>12||da<1||da>31)return null;return`${y}-${String(mo).padStart(2,'0')}-${String(da).padStart(2,'0')}`}
+function pNum(v){if(typeof v==='number')return v;const s=String(v||'').trim();if(!s)return null;const n=parseFloat(s.replace(/[^\d.]/g,''));if(isNaN(n))return null;return /-|\(/.test(s)?-n:n}
+function importRows(rows){rows=rows.map(r=>r.map(c=>c instanceof Date||typeof c==='number'?c:String(c??'').trim()));
+  let h=-1;for(let i=0;i<Math.min(rows.length,40);i++)if(rows[i].some(c=>typeof c==='string'&&/תאריך/.test(c))){h=i;break}
+  if(h<0)return'לא מצאתי עמודת "תאריך" בקובץ. ודא שזה קובץ תנועות מהבנק.';
+  const H=rows[h].map(c=>String(c)),find=re=>H.findIndex(c=>re.test(c));
+  const cD=find(/תאריך/),cT=find(/תיאור|תאור|פרטים|בית.?עסק|שם.?ה?עסק|אסמכתא/),cDb=find(/חובה|חיוב/),cCr=find(/זכות/),cA=find(/סכום/),cB=find(/יתרה/);
+  if(cDb<0&&cA<0)return'לא מצאתי עמודת סכום, חובה או זכות.';
+  const out=[];for(const r of rows.slice(h+1)){const date=pDate(r[cD]);if(!date)continue;let amt;
+    if(cDb>=0){const db=Math.abs(pNum(r[cDb])||0),cr=cCr>=0?Math.abs(pNum(r[cCr])||0):0;amt=cr-db}else amt=pNum(r[cA]);
+    if(!amt)continue;out.push({date,desc:cT>=0?String(r[cT]):'',amt:Math.round(amt*100)/100,bal:cB>=0?pNum(r[cB]):null})}
+  if(!out.length)return'לא נמצאו תנועות בקובץ.';
+  if(cDb<0&&out.every(t=>t.amt>0))out.forEach(t=>t.amt=-t.amt);
+  const have=new Set(S.d.tx.map(t=>t.date+'|'+t.desc+'|'+t.amt));let n=0;
+  for(const t of out){const k=t.date+'|'+t.desc+'|'+t.amt;if(have.has(k))continue;have.add(k);S.d.tx.push({id:uid(),date:t.date,desc:t.desc,amt:t.amt,cat:t.amt<0?guess(t.desc):'הכנסה'});n++}
+  let msg=`יובאו ${n} תנועות חדשות`+(out.length-n?` (${out.length-n} כפולות דולגו)`:'')+'.';
+  const wb=out.filter(t=>t.bal!=null);if(wb.length){const desc=wb[0].date>wb[wb.length-1].date;const latest=wb.reduce((a,b)=>b.date>a.date||(b.date===a.date&&!desc)?b:a);S.d.balance=latest.bal;msg+=` יתרת העו״ש עודכנה ל-${fm(latest.bal)}.`}
+  save();return msg}
+function loadX(){return new Promise((res,rej)=>{if(window.XLSX)return res();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=res;s.onerror=rej;document.head.append(s)})}
+$('#iFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const msg=$('#iMsg');msg.textContent='קורא את הקובץ…';
+  try{let rows;if(/\.(xlsx|xls)$/i.test(f.name)){await loadX();const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true});rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:''})}else{let t=await f.text();if(/\uFFFD/.test(t))t=new TextDecoder('windows-1255').decode(await f.arrayBuffer());rows=parseText(t)}msg.textContent=importRows(rows)}
+  catch(err){msg.textContent='לא הצלחתי לקרוא את הקובץ. נסה לשמור אותו כ-CSV או להדביק את הטבלה.'}e.target.value=''});
+$('#iBtn').onclick=()=>{const t=$('#iPaste').value;if(!t.trim())return;$('#iMsg').textContent=importRows(parseText(t));$('#iPaste').value=''};
+
+/* ---------- settings ---------- */
+function fillSettings(){const d=S.d;$('#sBudget').value=d.budget;$('#sBig').value=d.big;$('#sBal').value=d.balance??'';$('#sEss').innerHTML=CATS.map((c,i)=>`<label><input type="checkbox" id="ess${i}" value="${c}"${d.ess.includes(c)?' checked':''}>${c}</label>`).join('')}
+$('#setForm').addEventListener('submit',e=>{e.preventDefault();const d=S.d;d.budget=Math.max(0,+$('#sBudget').value||0);d.big=Math.max(0,+$('#sBig').value||0);const b=$('#sBal').value;d.balance=b===''?null:+b;d.ess=$$('#sEss input:checked').map(i=>i.value);save();toast('ההגדרות נשמרו')});
+$('#bkCopy').onclick=async()=>{const p=profiles().find(x=>x.id===S.id);const txt='KUPA1:'+btoa(JSON.stringify({salt:p.salt,data:await seal(S.key,S.d)}));const o=$('#bkOut');o.value=txt;o.classList.remove('hide');
+  try{await navigator.clipboard.writeText(txt);toast('הגיבוי הועתק')}catch(err){o.select();toast('סמן והעתק את הטקסט שהופיע')}};
+$('#bkRestore').onclick=async()=>{try{const t=$('#bkIn').value.trim().replace(/^KUPA1:/,'');const o=JSON.parse(atob(t));const p=profiles().find(x=>x.id===S.id);let d;
+    if(o.salt===p.salt)d=await open_(S.key,o.data);
+    if(!d)return toast('הגיבוי שייך לפרופיל אחר. נעל, ובמסך הכניסה בחר "יש לי גיבוי ממכשיר אחר".');
+    ask('השחזור יחליף את כל הנתונים הנוכחיים בפרופיל. להמשיך?',()=>{S.d=d;save();fillSettings();$('#bkIn').value='';toast('שוחזר');tab('home')})}
+  catch(err){toast('הגיבוי לא תקין או שהקוד לא מתאים')}};
+$('#clrDemo').onclick=()=>{const n=S.d.tx.filter(t=>t.demo).length;if(!n)return toast('אין נתוני דוגמה');S.d.tx=S.d.tx.filter(t=>!t.demo);if(S.d.demoBal){S.d.balance=null;delete S.d.demoBal}if(S.d.demoBud){S.d.budget=6000;delete S.d.demoBud}save();toast(`נמחקו ${n} תנועות דוגמה`);fillSettings()};
+$('#delProf').onclick=()=>ask(`למחוק את הפרופיל "${S.name}" וכל הנתונים שלו מהמכשיר? אי אפשר לבטל.`,()=>{LS.del('kupa.p.'+S.id);setProfiles(profiles().filter(p=>p.id!==S.id));showLock()});
+
+/* ---------- demo ---------- */
+$('#demoBtn').onclick=()=>{const now=new Date(),y=now.getFullYear(),m=now.getMonth(),D=now.getDate();
+  const items=[[1,'משכורת',14500],[1,'שכירות',-4200],[2,'שופרסל דיל',-412],[3,'פז דלק',-260],[4,'וולט',-89],[5,'נטפליקס',-55],[6,'רמי לוי',-386],[7,'ארומה',-38],[8,'וולט',-112],[9,'חברת החשמל',-340],[10,'ZARA',-620],[11,'סופר פארם',-94],[12,'וולט',-76],[13,'רב-קו',-100],[14,'סושי בר',-240],[15,'שופרסל',-298],[16,'AliExpress',-185],[17,'וולט',-98],[18,'פרטנר',-99],[19,'סינמה סיטי',-120],[20,'יוחננוף',-354],[22,'KSP',-890],[24,'ארומה',-42],[26,'רמי לוי',-310]];
+  for(const[day,desc,amt]of items)if(day<=D)S.d.tx.push({id:uid(),date:ymd(new Date(y,m,day)),desc,amt,cat:amt>0?'הכנסה':desc==='שכירות'?'דיור וחשבונות':guess(desc),demo:1});
+  if(S.d.balance==null){S.d.balance=3240;S.d.demoBal=1}if(S.d.budget===6000){S.d.budget=9500;S.d.demoBud=1}save();fillSettings();render()};
+
+showLock();
+try{if('serviceWorker' in navigator&&self===top&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#addForm input,#addForm select,#chkForm input,#chkForm select,#iPaste').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
